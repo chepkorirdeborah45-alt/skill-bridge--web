@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SkillBridge connects people who want to share skills, exchange knowledge and grow together.">
+    <title>SkillBridge | Learn Together. Grow Together.</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="announcement-bar">
+        <p><i class="fa-regular fa-heart"></i> Knowledge is better when shared</p>
+        <p>Connect. Learn. Grow.</p>
+    </div>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">Skill<span>Bridge.</span></a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="#explore">Explore Skills</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#partners">Skill Partners</a></li>
+                <li><a href="#about">About Us</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="#login" class="login-btn">Log In</a>
+                <a href="#register" class="join-btn">Join Now <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+
+<section class="hero" id="home">
+    <div class="hero-container">
+
+        <div class="hero-content">
+            <span class="hero-tag">
+                <i class="fa-solid fa-lightbulb"></i>
+                Learn. Share. Grow.
+            </span>
+
+            <h1>
+                Unlock Your Potential
+                <span>Through Shared Skills.</span>
+            </h1>
+
+            <p>
+                Everyone has something valuable to teach. Connect with
+                people who have the skills you need and exchange knowledge
+                that helps you grow.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#register" class="btn">
+                    Get Started
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a href="#how-it-works" class="btn btn-outline">
+                    Discover How It Works
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <h3>Learn</h3>
+                    <p>New skills</p>
+                </div>
+
+                <div>
+                    <h3>Share</h3>
+                    <p>Your knowledge</p>
+                </div>
+
+                <div>
+                    <h3>Connect</h3>
+                    <p>With learners</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="images/hero-community.jpg"
+                 alt="Students studying and sharing knowledge together">
+        </div>
+
+    </div>
+</section>
+
+
+        <!-- Explore Skills -->
+        <section class="explore-section" id="explore">
+            <div class="section-heading">
+                <div>
+                    <span class="section-tag">DISCOVER YOUR POTENTIAL</span>
+                    <h2>Explore Popular Skills</h2>
+                    <p>Discover something new or share what you already know.</p>
+                </div>
+                <a href="explore.html" class="btn view-all-btn">
+    View All Skills
+    <i class="fa-solid fa-arrow-right"></i>
+</a>
+            </div>
+
+            <div class="skills-grid">
+                <article class="skill-card">
+                    <img src="images/web-development.jpg" alt="Web developer working on a computer">
+                    <div class="skill-card-content">
+                        <span class="skill-category">TECHNOLOGY</span>
+                        <h3>Web Development</h3>
+                        <p>HTML, CSS, JavaScript and modern web technologies.</p>
+                        <a href="explore.html">Explore Skill <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="skill-card">
+                    <img src="images/graphic-design.jpg" alt="Graphic designer creating digital artwork">
+                    <div class="skill-card-content">
+                        <span class="skill-category">CREATIVITY</span>
+                        <h3>Graphic Design</h3>
+                        <p>Creative design and visual communication.</p>
+                        <a href="explore.html">Explore Skill <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="skill-card">
+                    <img src="images/photography.jpg" alt="Photographer taking pictures with a camera">
+                    <div class="skill-card-content">
+                        <span class="skill-category">ARTS</span>
+                        <h3>Photography</h3>
+                        <p>Capture moments and tell visual stories.</p>
+                        <a href="explore.html">Explore Skill <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="skill-card">
+                    <img src="images/digital-marketing.jpg" alt="Digital marketing professional working">
+                    <div class="skill-card-content">
+                        <span class="skill-category">BUSINESS</span>
+                        <h3>Digital Marketing</h3>
+                        <p>Grow brands and reach new audiences.</p>
+                        <a href="explore.html">Explore Skill <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-section" id="how-it-works">
+            <div class="section-heading centered">
+                <span class="section-tag">SIMPLE AND MEANINGFUL</span>
+                <h2>How SkillBridge Works</h2>
+                <p>Three simple steps to start exchanging knowledge.</p>
+            </div>
+
+            <div class="steps-grid">
+                <article class="step-card">
+                    <span class="step-number">01</span>
+                    <i class="fa-solid fa-user-plus"></i>
+                    <h3>Create Your Profile</h3>
+                    <p>Tell the community what you know and what you would love to learn.</p>
+                </article>
+
+                <article class="step-card">
+                    <span class="step-number">02</span>
+                    <i class="fa-solid fa-people-arrows-left-right"></i>
+                    <h3>Find Your Match</h3>
+                    <p>Discover people whose skills complement your learning goals.</p>
+                </article>
+
+                <article class="step-card">
+                    <span class="step-number">03</span>
+                    <i class="fa-solid fa-handshake-angle"></i>
+                    <h3>Start Exchanging</h3>
+                    <p>Connect, share knowledge and grow together.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Featured Partners -->
+        <section class="partners-section" id="partners">
+            <div class="section-heading">
+                <div>
+                    <span class="section-tag">MEET YOUR NEXT LEARNING PARTNER</span>
+                    <h2>People Worth Learning From</h2>
+                    <p>Connect with people who have something valuable to share.</p>
+                </div>
+                <a href="matches.html" class="view-link">Find More Partners <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="partners-grid">
+                <article class="partner-card">
+                    <img src="images/front-end dev.jpg" alt="Skill partner who teaches web development">
+                    <div class="partner-info">
+                        <span class="partner-location"><i class="fa-solid fa-location-dot"></i> Nairobi, Kenya</span>
+                        <h3>Alex Mwangi</h3>
+                        <p>Frontend Developer</p>
+                        <div class="partner-skills">
+                            <span>HTML & CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+                        <div class="partner-offer">
+                            <strong>Wants to learn</strong>
+                            <span>UI/UX Design</span>
+                        </div>
+                        <a href="matches.html" class="partner-link">View Profile <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="partner-card">
+                    <img src="images/graph-designer.jpg" alt="Skill partner who teaches graphic design">
+                    <div class="partner-info">
+                        <span class="partner-location"><i class="fa-solid fa-location-dot"></i> Mombasa, Kenya</span>
+                        <h3>Grace Wanjiku</h3>
+                        <p>Graphic Designer</p>
+                        <div class="partner-skills">
+                            <span>Photoshop</span>
+                            <span>Illustrator</span>
+                        </div>
+                        <div class="partner-offer">
+                            <strong>Wants to learn</strong>
+                            <span>Photography</span>
+                        </div>
+                        <a href="matches.html" class="partner-link">View Profile <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="partner-card">
+                    <img src="images/partner-3.jpg" alt="Skill partner who teaches photography">
+                    <div class="partner-info">
+                        <span class="partner-location"><i class="fa-solid fa-location-dot"></i> Kisumu, Kenya</span>
+                        <h3>Brian Otieno</h3>
+                        <p>Photographer</p>
+                        <div class="partner-skills">
+                            <span>Portraits</span>
+                            <span>Editing</span>
+                        </div>
+                        <div class="partner-offer">
+                            <strong>Wants to learn</strong>
+                            <span>Digital Marketing</span>
+                        </div>
+                        <a href="matches.html" class="partner-link">View Profile <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="about-section" id="about">
+            <div class="about-image">
+                <img src="images/about-community.jpg" alt="Students learning and collaborating together">
+            </div>
+
+            <div class="about-content">
+                <span class="section-tag">OUR COMMUNITY</span>
+                <h2>Everyone has something valuable to teach.</h2>
+                <p>We believe knowledge should be shared, not kept. SkillBridge brings together people with different abilities and experiences to create opportunities for learning, collaboration and personal growth.</p>
+                <a href="#register" class="primary-btn">Become a Member <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials-section">
+            <div class="section-heading centered">
+                <span class="section-tag">REAL CONNECTIONS, REAL GROWTH</span>
+                <h2>What Our Community Says</h2>
+                <p>Learning is more rewarding when we do it together.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <article class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"I wanted to learn graphic design but didn't know where to start. Through SkillBridge, I found someone who helped me get started while I taught them basic coding."</p>
+                    <div class="testimonial-person">
+                        <img src="images/testimonial-1.jpg" alt="SkillBridge community member">
+                        <div>
+                            <h3>Sarah M.</h3>
+                            <span>University Student</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Sharing my knowledge has helped me grow too. I have met amazing people and learned skills I never thought I would."</p>
+                    <div class="testimonial-person">
+                        <img src="images/testimonial-2.jpg" alt="SkillBridge community member">
+                        <div>
+                            <h3>David K.</h3>
+                            <span>Freelance Designer</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"It's refreshing to find a community where everyone has something to offer. Learning no longer feels like a lonely journey."</p>
+                    <div class="testimonial-person">
+                        <img src="images/testimonial-3.jpg" alt="SkillBridge community member">
+                        <div>
+                            <h3>Mary W.</h3>
+                            <span>Content Creator</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+    <div class="faq-container">
+        <div class="faq-heading">
+            <span class="section-tag">GOT QUESTIONS?</span>
+            <h2>Everything You Need to Know</h2>
+            <p>Find answers to common questions about learning and sharing skills on SkillBridge.</p>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">
+                    What exactly is SkillBridge?
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>SkillBridge is a platform where people connect to exchange knowledge. You can teach skills you already have while learning something new from someone else.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Is SkillBridge free to use?
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>SkillBridge is designed around skill exchange, allowing members to share their knowledge and learn from others without necessarily paying for lessons.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    How do I find someone to exchange skills with?
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Explore available skills, discover members with complementary interests and find someone whose knowledge matches what you want to learn.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Can I teach more than one skill?
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Absolutely! You can showcase multiple skills you are confident sharing and connect with different learners.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Can I learn remotely?
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes. Members can arrange virtual learning sessions or meet in person depending on their locations and preferences.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    How do I get started?
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Create your profile, add the skills you can teach and the skills you want to learn, then start discovering potential learning partners.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <!-- Call To Action -->
+        <section class="cta-section" id="register">
+            <div>
+                <h2>Ready to share your knowledge?</h2>
+                <p>Your next learning connection could be one click away.</p>
+            </div>
+            <a href="#register" class="cta-btn">Join SkillBridge <i class="fa-solid fa-arrow-right"></i></a>
+        </section>
+
+    </main>
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-brand">
+            <a href="#home" class="footer-logo">
+                Skill<span>Bridge.</span>
+            </a>
+            <p>
+                Everyone has something valuable to teach.
+                Connect, exchange knowledge and grow together
+                through meaningful skill-sharing experiences.
+            </p>
+
+            <div class="footer-socials">
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <h3>Explore</h3>
+            <a href="#home">Home</a>
+            <a href="#explore">Explore Skills</a>
+            <a href="#partners">Skill Partners</a>
+            <a href="#how-it-works">How It Works</a>
+        </div>
+
+        <div class="footer-links">
+            <h3>Categories</h3>
+            <a href="#explore">Web Development</a>
+            <a href="#explore">Graphic Design</a>
+            <a href="#explore">Photography</a>
+            <a href="#explore">Digital Marketing</a>
+        </div>
+
+        <div class="footer-links">
+            <h3>Get Started</h3>
+            <a href="#register">Create Account</a>
+            <a href="#about">About Us</a>
+            <a href="#register">Join Our Community</a>
+        </div>
+
+        <div class="footer-newsletter">
+            <h3>Stay Connected</h3>
+            <p>Be part of a community where learning never stops.</p>
+            <a href="#register" class="footer-cta">
+                Join SkillBridge
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 SkillBridge. All rights reserved.</p>
+        <a href="#home">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+    </div>
+</footer>
+
+    
+    <script src="js/main.js"></script>
+</body>
+</html>

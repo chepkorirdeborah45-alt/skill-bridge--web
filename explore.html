@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore digital, creative, practical and professional skills on SkillBridge.">
+    <title>Explore Skills | SkillBridge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/explore.css">
+</head>
+<body id="top">
+
+    <div class="announcement-bar">
+        Share what you know. Learn what you love. Grow together.
+    </div>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">Skill<span>Bridge.</span></a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explore.html">Explore Skills</a></li>
+                <li><a href="index.html#how-it-works">How It Works</a></li>
+                <li><a href="index.html#partners">Skill Partners</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="login.html">Log In</a>
+                <a href="register.html" class="btn">Join Now</a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="explore-hero">
+            <div class="explore-hero-content">
+                <span class="section-tag">DISCOVER YOUR NEXT SKILL</span>
+                <h1>Explore Skills.<br><span>Unlock Possibilities.</span></h1>
+                <p>
+                    From cooking and tailoring to programming and photography,
+                    discover what people are teaching, learn something new
+                    and build meaningful connections.
+                </p>
+            </div>
+        </section>
+
+        <section class="explore-directory">
+            <div class="explore-heading">
+                <div>
+                    <span class="section-tag">THE SKILL DIRECTORY</span>
+                    <h2>What would you like to learn?</h2>
+                    <p>Find a skill that matches your curiosity and goals.</p>
+                </div>
+            </div>
+
+            <div class="skill-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="skillSearch" placeholder="Search for a skill...">
+                <button type="button" id="searchButton">Search</button>
+            </div>
+
+            <div class="category-filters">
+                <button class="filter-btn active" data-category="all">All Skills</button>
+                <button class="filter-btn" data-category="technology">Technology</button>
+                <button class="filter-btn" data-category="design">Design & Fashion</button>
+                <button class="filter-btn" data-category="business">Business</button>
+                <button class="filter-btn" data-category="creative">Creative Arts</button>
+                <button class="filter-btn" data-category="marketing">Marketing</button>
+                <button class="filter-btn" data-category="culinary">Culinary</button>
+                <button class="filter-btn" data-category="trades">Technical Trades</button>
+                <button class="filter-btn" data-category="beauty">Beauty</button>
+                <button class="filter-btn" data-category="agriculture">Agriculture</button>
+            </div>
+
+            <div class="directory-info">
+                <h3>Explore available skills</h3>
+                <p id="resultsCount">Showing all skills</p>
+            </div>
+
+            <div class="explore-skills-grid" id="skillsGrid">
+
+                <article class="explore-skill-card" data-category="technology" data-name="web development">
+                    <img src="images/web-development.jpg" alt="Web development workspace">
+                    <div class="explore-skill-info">
+                        <span class="skill-category">Technology</span>
+                        <h3>Web Development</h3>
+                        <p>Learn to build beautiful and functional websites using modern web technologies.</p>
+                        <a href="matches.html?skill=web-development">Find a learning partner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="explore-skill-card" data-category="design" data-name="graphic design">
+                    <img src="images/graphic-design.jpg" alt="Graphic design creative workspace">
+                    <div class="explore-skill-info">
+                        <span class="skill-category">Design & Fashion</span>
+                        <h3>Graphic Design</h3>
+                        <p>Explore visual communication, branding, layouts and creative design.</p>
+                        <a href="matches.html?skill=graphic-design">Find a learning partner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="explore-skill-card" data-category="creative" data-name="photography">
+                    <img src="images/photography.jpg" alt="Photography camera and equipment">
+                    <div class="explore-skill-info">
+                        <span class="skill-category">Creative Arts</span>
+                        <h3>Photography</h3>
+                        <p>Learn composition, lighting and how to capture meaningful moments.</p>
+                        <a href="matches.html?skill=photography">Find a learning partner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="explore-skill-card" data-category="marketing" data-name="digital marketing">
+                    <img src="images/digital-marketing.jpg" alt="Digital marketing workspace">
+                    <div class="explore-skill-info">
+                        <span class="skill-category">Marketing</span>
+                        <h3>Digital Marketing</h3>
+                        <p>Discover social media strategy, content creation and online growth.</p>
+                        <a href="matches.html?skill=digital-marketing">Find a learning partner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="explore-skill-card" data-category="business" data-name="entrepreneurship">
+                    <img src="images/enteprenuer.jpg" alt="Entrepreneur planning a business">
+                    <div class="explore-skill-info">
+                        <span class="skill-category">Business</span>
+                        <h3>Entrepreneurship</h3>
+                        <p>Understand business planning, idea development and starting a venture.</p>
+                        <a href="matches.html?skill=entrepreneurship">Find a learning partner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="explore-skill-card" data-category="technology" data-name="javascript programming">
+                    <img src="images/hero-community.jpg" alt="Student learning programming">
+                    <div class="explore-skill-info">
+                        <span class="skill-category">Technology</span>
+                        <h3>JavaScript</h3>
+                        <p>Build interactive websites and understand the fundamentals of programming.</p>
+                        <a href="matches.html?skill=javascript">Find a learning partner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="explore-skill-card" data-category="culinary" data-name="professional cooking chef">
+                    <img src="images/chef.jpg" alt="Professional chef preparing a meal">
+                    <div class="explore-skill-info">
+                        <span class="skill-category">Culinary</span>
+                        <h3>Professional Cooking</h3>
+                        <p>Learn food preparation, kitchen techniques, recipes and professional cooking skills.</p>
+                        <a href="matches.html?skill=professional-cooking">Find a learning partner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="explore-skill-card" data-category="culinary" data-name="baking cake decorating pastry">
+                    <img src="images/baking.jpg" alt="Beautifully decorated cakes and pastries">
+                    <div class="explore-skill-info">
+                        <span class="skill-category">Culinary</span>
+                        <h3>Baking & Pastry</h3>
+                        <p>Discover bread making, cake decorating, pastries and creative desserts.</p>
+                        <a href="matches.html?skill=baking">Find a learning partner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="explore-skill-card" data-category="design" data-name="tailoring sewing fashion design">
+                    <img src="images/tailoring.jpg" alt="Tailor sewing clothing in a workshop">
+                    <div class="explore-skill-info">
+                        <span class="skill-category">Design & Fashion</span>
+                        <h3>Tailoring & Fashion Design</h3>
+                        <p>Learn garment construction, sewing, measurements and fashion design.</p>
+                        <a href="matches.html?skill=tailoring">Find a learning partner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="explore-skill-card" data-category="trades" data-name="carpentry woodworking furniture">
+                    <img src="images/carpentry.jpg" alt="Carpenter making wooden furniture">
+                    <div class="explore-skill-info">
+                        <span class="skill-category">Technical Trades</span>
+                        <h3>Carpentry</h3>
+                        <p>Explore woodworking, furniture making, measurements and practical construction.</p>
+                        <a href="matches.html?skill=carpentry">Find a learning partner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="explore-skill-card" data-category="trades" data-name="plumbing pipe installation">
+                    <img src="images/plumbing.jpg" alt="Plumber working on pipe installation">
+                    <div class="explore-skill-info">
+                        <span class="skill-category">Technical Trades</span>
+                        <h3>Plumbing</h3>
+                        <p>Learn pipe installation, water systems, maintenance and plumbing basics.</p>
+                        <a href="matches.html?skill=plumbing">Find a learning partner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="explore-skill-card" data-category="beauty" data-name="hairdressing hairstyling braiding">
+                    <img src="images/hairdressing.jpg" alt="Hair stylist creating a braided hairstyle">
+                    <div class="explore-skill-info">
+                        <span class="skill-category">Beauty</span>
+                        <h3>Hairdressing & Styling</h3>
+                        <p>Learn hair care, braiding, styling techniques and professional salon skills.</p>
+                        <a href="matches.html?skill=hairdressing">Find a learning partner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="explore-skill-card" data-category="beauty" data-name="makeup artistry cosmetics">
+                    <img src="images/makeup.jpg" alt="Makeup artist working on a client">
+                    <div class="explore-skill-info">
+                        <span class="skill-category">Beauty</span>
+                        <h3>Makeup Artistry</h3>
+                        <p>Explore makeup application, colour matching and professional beauty techniques.</p>
+                        <a href="matches.html?skill=makeup-artistry">Find a learning partner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="explore-skill-card" data-category="agriculture" data-name="poultry farming chicken">
+                    <img src="images/poultry-farming.jpg" alt="Healthy chickens on a poultry farm">
+                    <div class="explore-skill-info">
+                        <span class="skill-category">Agriculture</span>
+                        <h3>Poultry Farming</h3>
+                        <p>Learn poultry management, feeding, housing and basic farm operations.</p>
+                        <a href="matches.html?skill=poultry-farming">Find a learning partner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="explore-skill-card" data-category="agriculture" data-name="crop farming vegetable farming">
+                    <img src="images/crop-farming.jpg" alt="Farmer working in a green vegetable farm">
+                    <div class="explore-skill-info">
+                        <span class="skill-category">Agriculture</span>
+                        <h3>Crop Farming</h3>
+                        <p>Discover planting, soil preparation, crop care and sustainable farming.</p>
+                        <a href="matches.html?skill=crop-farming">Find a learning partner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="explore-skill-card" data-category="creative" data-name="videography video editing">
+                    <img src="images/videography.jpg" alt="Videographer filming with a professional camera">
+                    <div class="explore-skill-info">
+                        <span class="skill-category">Creative Arts</span>
+                        <h3>Videography</h3>
+                        <p>Learn video production, camera operation, storytelling and editing.</p>
+                        <a href="matches.html?skill=videography">Find a learning partner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="no-results" id="noResults" hidden>
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h3>No skills found</h3>
+                <p>Try another search term or choose a different category.</p>
+            </div>
+        </section>
+
+        <section class="explore-cta">
+            <h2>Have a skill worth sharing?</h2>
+            <p>Your knowledge could be exactly what someone else is looking for.</p>
+            <a href="register.html" class="btn">Become a Skill Partner <i class="fa-solid fa-arrow-right"></i></a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">Skill<span>Bridge.</span></a>
+                <p>Connecting people through shared knowledge, meaningful exchanges and lifelong learning.</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h3>Explore</h3>
+                <a href="explore.html">Browse Skills</a>
+                <a href="matches.html">Find Partners</a>
+                <a href="index.html#how-it-works">How It Works</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Company</h3>
+                <a href="index.html#about">About Us</a>
+                <a href="index.html#partners">Our Community</a>
+                <a href="index.html#faq">FAQs</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Account</h3>
+                <a href="login.html">Log In</a>
+                <a href="register.html">Join SkillBridge</a>
+            </div>
+
+            <div class="footer-newsletter">
+                <h3>Start Your Journey</h3>
+                <p>Discover new skills and meet people who make learning exciting.</p>
+                <a href="register.html" class="footer-cta">Join Our Community <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 SkillBridge. All rights reserved.</p>
+            <a href="#top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+    <script src="js/explore.js"></script>
+</body>
+</html>
