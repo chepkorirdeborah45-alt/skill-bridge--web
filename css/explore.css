@@ -489,3 +489,33 @@
         transition: none;
     }
 }
+.load-more-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 45px;
+}
+
+.load-more-btn {
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: 0.3s ease;
+}
+
+.load-more-btn:hover {
+    transform: translateY(-3px);
+}
+
+.load-more-btn i {
+    transition: transform 0.3s ease;
+}
+
+.load-more-btn:hover i {
+    transform: translateY(4px);
+}
+
+.load-more-btn.hidden {
+    display: none;
+}
