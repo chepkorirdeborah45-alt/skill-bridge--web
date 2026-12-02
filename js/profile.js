@@ -7,8 +7,10 @@ if (menuToggle && navLinks) {
         navLinks.classList.toggle("active");
         menuToggle.classList.toggle("active");
 
-        const isOpen = navLinks.classList.contains("active");
-        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.setAttribute(
+            "aria-expanded",
+            navLinks.classList.contains("active")
+        );
     });
 
     navLinks.querySelectorAll("a").forEach(link => {
@@ -23,8 +25,114 @@ if (menuToggle && navLinks) {
 const profileForm = document.getElementById("profileForm");
 const profilePhoto = document.getElementById("profilePhoto");
 const photoPreview = document.getElementById("photoPreview");
+const submitButton = profileForm?.querySelector('button[type="submit"]');
 
 let selectedPhoto = "";
+
+function convertSkills(value) {
+    return value
+        .split(",")
+        .map(skill => skill.trim())
+        .filter(skill => skill.length > 0);
+}
+
+function loadExistingProfile() {
+    if (!profileForm) {
+        console.error("Profile form not found.");
+        return;
+    }
+
+    const savedProfile = localStorage.getItem("skillBridgeProfile");
+
+    if (!savedProfile) {
+        if (submitButton) {
+            submitButton.innerHTML = `
+                Create My Profile
+                <i class="fa-solid fa-arrow-right"></i>
+            `;
+        }
+        return;
+    }
+
+    try {
+        const profile = JSON.parse(savedProfile);
+
+        document.getElementById("fullName").value = profile.fullName || "";
+        document.getElementById("location").value = profile.location || "";
+        document.getElementById("profession").value = profile.profession || "";
+        document.getElementById("bio").value = profile.bio || "";
+
+        document.getElementById("skillsOffered").value =
+            Array.isArray(profile.skillsOffered)
+                ? profile.skillsOffered.join(", ")
+                : "";
+
+        document.getElementById("skillsWanted").value =
+            Array.isArray(profile.skillsWanted)
+                ? profile.skillsWanted.join(", ")
+                : "";
+
+        if (profile.profilePhoto && photoPreview) {
+            selectedPhoto = profile.profilePhoto;
+
+            photoPreview.innerHTML = `
+                <img src="${selectedPhoto}" alt="Current profile picture">
+            `;
+        }
+
+        if (submitButton) {
+            submitButton.innerHTML = `
+                Update My Profile
+                <i class="fa-solid fa-pen"></i>
+            `;
+        }
+
+        console.log("Existing profile loaded successfully.");
+
+    } catch (error) {
+        console.error("Profile loading error:", error);
+        alert("Unable to load your saved profile. Check the browser console.");
+    }
+}
+
+function compressImage(imageData) {
+    return new Promise((resolve, reject) => {
+        const image = new Image();
+
+        image.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxSize = 600;
+
+            let width = image.width;
+            let height = image.height;
+
+            if (width > height && width > maxSize) {
+                height = Math.round(height * maxSize / width);
+                width = maxSize;
+            } else if (height > maxSize) {
+                width = Math.round(width * maxSize / height);
+                height = maxSize;
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const context = canvas.getContext("2d");
+
+            if (!context) {
+                reject(new Error("Unable to process image."));
+                return;
+            }
+
+            context.drawImage(image, 0, 0, width, height);
+
+            resolve(canvas.toDataURL("image/jpeg", 0.75));
+        };
+
+        image.onerror = () => reject(new Error("Image could not be processed."));
+        image.src = imageData;
+    });
+}
 
 if (profilePhoto && photoPreview) {
     profilePhoto.addEventListener("change", () => {
@@ -54,47 +162,11 @@ if (profilePhoto && photoPreview) {
             `;
         };
 
-        reader.readAsDataURL(file);
-    });
-}
-
-function convertSkills(value) {
-    return value
-        .split(",")
-        .map(skill => skill.trim())
-        .filter(skill => skill.length > 0);
-}
-
-function compressImage(imageData) {
-    return new Promise((resolve, reject) => {
-        const image = new Image();
-
-        image.onload = () => {
-            const canvas = document.createElement("canvas");
-            const maxSize = 600;
-
-            let width = image.width;
-            let height = image.height;
-
-            if (width > height && width > maxSize) {
-                height = Math.round(height * maxSize / width);
-                width = maxSize;
-            } else if (height > maxSize) {
-                width = Math.round(width * maxSize / height);
-                height = maxSize;
-            }
-
-            canvas.width = width;
-            canvas.height = height;
-
-            const context = canvas.getContext("2d");
-            context.drawImage(image, 0, 0, width, height);
-
-            resolve(canvas.toDataURL("image/jpeg", 0.75));
+        reader.onerror = () => {
+            alert("Unable to read the selected image.");
         };
 
-        image.onerror = () => reject(new Error("Image could not be processed."));
-        image.src = imageData;
+        reader.readAsDataURL(file);
     });
 }
 
@@ -115,12 +187,21 @@ if (profileForm) {
             document.getElementById("skillsWanted").value
         );
 
-        if (skillsOffered.length === 0 || skillsWanted.length === 0) {
+        if (!fullName || !location || !bio) {
+            alert("Please complete all required fields.");
+            return;
+        }
+
+        if (!skillsOffered.length || !skillsWanted.length) {
             alert("Please enter at least one skill in both skill sections.");
             return;
         }
 
         try {
+            const existingProfile = JSON.parse(
+                localStorage.getItem("skillBridgeProfile") || "{}"
+            );
+
             const profile = {
                 fullName,
                 location,
@@ -130,8 +211,9 @@ if (profileForm) {
                 skillsWanted,
                 profilePhoto: selectedPhoto
                     ? await compressImage(selectedPhoto)
-                    : "",
-                createdAt: new Date().toISOString()
+                    : existingProfile.profilePhoto || "",
+                createdAt: existingProfile.createdAt || new Date().toISOString(),
+                updatedAt: new Date().toISOString()
             };
 
             localStorage.setItem(
@@ -139,20 +221,15 @@ if (profileForm) {
                 JSON.stringify(profile)
             );
 
-            alert("Your SkillBridge profile has been created successfully!");
+            alert("Your profile has been saved successfully!");
 
-            console.log("Saved profile:", profile);
-
-            profileForm.reset();
-            selectedPhoto = "";
-
-            photoPreview.innerHTML = `
-                <i class="fa-solid fa-user"></i>
-            `;
+            window.location.href = "my-profile.html";
 
         } catch (error) {
-            console.error("Profile saving failed:", error);
+            console.error("Profile save error:", error);
             alert("Unable to save your profile. Try using a smaller image.");
         }
     });
 }
+
+loadExistingProfile();

@@ -7,8 +7,10 @@ if (menuToggle && navLinks) {
         navLinks.classList.toggle("active");
         menuToggle.classList.toggle("active");
 
-        const isOpen = navLinks.classList.contains("active");
-        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.setAttribute(
+            "aria-expanded",
+            navLinks.classList.contains("active")
+        );
     });
 
     navLinks.querySelectorAll("a").forEach(link => {
@@ -23,17 +25,14 @@ if (menuToggle && navLinks) {
 const profileContent = document.getElementById("profileContent");
 const emptyProfile = document.getElementById("emptyProfile");
 
-const displayName = document.getElementById("displayName");
-const displayProfession = document.getElementById("displayProfession");
-const displayLocation = document.getElementById("displayLocation");
-const displayBio = document.getElementById("displayBio");
+function displaySkills(containerId, skills) {
+    const container = document.getElementById(containerId);
 
-const displayPhoto = document.getElementById("displayPhoto");
-const displaySkillsOffered = document.getElementById("displaySkillsOffered");
-const displaySkillsWanted = document.getElementById("displaySkillsWanted");
+    if (!container) return;
 
-function createSkillTags(skills, container) {
     container.innerHTML = "";
+
+    if (!Array.isArray(skills)) return;
 
     skills.forEach(skill => {
         const tag = document.createElement("span");
@@ -49,47 +48,85 @@ function loadProfile() {
     const savedProfile = localStorage.getItem("skillBridgeProfile");
 
     if (!savedProfile) {
-        emptyProfile.hidden = false;
-        profileContent.hidden = true;
+        if (emptyProfile) emptyProfile.hidden = false;
+        if (profileContent) profileContent.hidden = true;
         return;
     }
 
     try {
         const profile = JSON.parse(savedProfile);
 
-        displayName.textContent = profile.fullName || "Unnamed User";
-        displayProfession.textContent = profile.profession || "SkillBridge Member";
-        displayLocation.textContent = profile.location || "Location not provided";
-        displayBio.textContent = profile.bio || "No biography added yet.";
-
-        if (profile.profilePhoto) {
-            displayPhoto.innerHTML = "";
-
-            const image = document.createElement("img");
-            image.src = profile.profilePhoto;
-            image.alt = `${profile.fullName}'s profile picture`;
-
-            displayPhoto.appendChild(image);
+        if (!profile || !profile.fullName) {
+            throw new Error("Invalid profile information.");
         }
 
-        createSkillTags(
-            Array.isArray(profile.skillsOffered) ? profile.skillsOffered : [],
-            displaySkillsOffered
-        );
+        document.getElementById("displayName").textContent =
+            profile.fullName || "";
 
-        createSkillTags(
-            Array.isArray(profile.skillsWanted) ? profile.skillsWanted : [],
-            displaySkillsWanted
-        );
+        document.getElementById("displayProfession").textContent =
+            profile.profession || "";
 
-        emptyProfile.hidden = true;
-        profileContent.hidden = false;
+        document.getElementById("displayLocation").textContent =
+            profile.location || "";
+
+        document.getElementById("displayBio").textContent =
+            profile.bio || "";
+
+        displaySkills("displaySkillsOffered", profile.skillsOffered);
+        displaySkills("displaySkillsWanted", profile.skillsWanted);
+
+        const displayPhoto = document.getElementById("displayPhoto");
+
+        if (displayPhoto) {
+            displayPhoto.innerHTML = "";
+
+            if (profile.profilePhoto) {
+                const image = document.createElement("img");
+
+                image.src = profile.profilePhoto;
+                image.alt = "Profile picture";
+
+                displayPhoto.appendChild(image);
+            } else {
+                const icon = document.createElement("i");
+
+                icon.className = "fa-solid fa-user";
+                displayPhoto.appendChild(icon);
+            }
+        }
+
+        if (profileContent) profileContent.hidden = false;
+        if (emptyProfile) emptyProfile.hidden = true;
 
     } catch (error) {
-        console.error("Unable to load profile:", error);
-        emptyProfile.hidden = false;
-        profileContent.hidden = true;
+        console.error("Unable to display profile:", error);
+
+        if (profileContent) profileContent.hidden = true;
+        if (emptyProfile) {
+            emptyProfile.hidden = false;
+            emptyProfile.querySelector("h2").textContent = "Unable to load profile";
+            emptyProfile.querySelector("p").textContent =
+                "There was a problem displaying your saved profile. Please try again.";
+        }
     }
+}
+
+const deleteProfileBtn = document.getElementById("deleteProfileBtn");
+
+if (deleteProfileBtn) {
+    deleteProfileBtn.addEventListener("click", () => {
+        const confirmed = confirm(
+            "Are you sure you want to delete your SkillBridge profile? This action cannot be undone."
+        );
+
+        if (!confirmed) return;
+
+        localStorage.removeItem("skillBridgeProfile");
+
+        alert("Your profile has been deleted.");
+
+        window.location.reload();
+    });
 }
 
 loadProfile();
