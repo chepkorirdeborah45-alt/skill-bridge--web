@@ -1,6 +1,29 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-    const PROFILE_KEY = "skillBridgeProfile";
+    const CURRENT_USER_KEY = "skillBridgeCurrentUser";
+    const USERS_KEY = "skillBridgeUsers";
+
+    const currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+
+    if (!currentUser || !currentUser.id) {
+        alert("Please log in to access your dashboard.");
+        window.location.href = "login.html";
+        return;
+    }
+
+    const PROFILE_KEY = `skillBridgeProfile_${currentUser.id}`;
+
+    const users = JSON.parse(localStorage.getItem(USERS_KEY)) || [];
+    const accountExists = users.some(
+        user => String(user.id) === String(currentUser.id)
+    );
+
+    if (!accountExists) {
+        localStorage.removeItem(CURRENT_USER_KEY);
+        alert("Your account could not be found. Please log in again.");
+        window.location.href = "login.html";
+        return;
+    }
 
     const sidebar = document.getElementById("sidebar");
     const sidebarToggle = document.getElementById("sidebarToggle");
@@ -31,27 +54,64 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const deleteAccountBtn = document.getElementById("deleteAccountBtn");
 
+const logoutBtn = document.getElementById("logoutBtn");
     let profile = getProfile();
     let skillsOffered = [...(profile.skillsOffered || [])];
     let skillsWanted = [...(profile.skillsWanted || [])];
     let selectedPhoto = profile.profilePhoto || "";
 
-    // Get the saved profile
     function getProfile() {
         try {
-            return JSON.parse(localStorage.getItem(PROFILE_KEY)) || {};
+            const savedProfile = localStorage.getItem(PROFILE_KEY);
+
+            if (savedProfile) {
+                return JSON.parse(savedProfile);
+            }
+
+            return {
+                fullName: currentUser.fullName || "",
+                email: currentUser.email || "",
+                profession: "",
+                location: "",
+                bio: "",
+                skillsOffered: [],
+                skillsWanted: [],
+                profilePhoto: "",
+                createdAt: new Date().toISOString()
+            };
         } catch (error) {
             console.error("Could not read profile:", error);
             return {};
         }
     }
 
-    // Save profile data
     function saveProfile() {
         try {
             profile.updatedAt = new Date().toISOString();
 
             localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+
+            // Keep the account name synchronized with the profile.
+            const savedUsers = JSON.parse(
+                localStorage.getItem(USERS_KEY)
+            ) || [];
+
+            const updatedUsers = savedUsers.map(user => {
+                if (String(user.id) === String(currentUser.id)) {
+                    return { ...user, fullName: profile.fullName };
+                }
+
+                return user;
+            });
+
+            localStorage.setItem(USERS_KEY, JSON.stringify(updatedUsers));
+
+            currentUser.fullName = profile.fullName;
+
+            localStorage.setItem(
+                CURRENT_USER_KEY,
+                JSON.stringify(currentUser)
+            );
 
             return true;
         } catch (error) {
@@ -61,7 +121,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Load profile information
     function loadProfile() {
         if (fullNameInput) fullNameInput.value = profile.fullName || "";
         if (professionInput) professionInput.value = profile.profession || "";
@@ -72,7 +131,6 @@ document.addEventListener("DOMContentLoaded", () => {
         renderSkills();
     }
 
-    // Update profile information displayed around the dashboard
     function updateProfileDisplay() {
         const name = profile.fullName || "Your Name";
         const photo = profile.profilePhoto;
@@ -86,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
             profilePhotoPreview
         ];
 
-        avatars.forEach((avatar) => {
+        avatars.forEach(avatar => {
             if (!avatar) return;
 
             if (photo) {
@@ -97,12 +155,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Compress an uploaded image before saving it
     function compressImage(file) {
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
 
-            reader.onload = (event) => {
+            reader.onload = event => {
                 const image = new Image();
 
                 image.onload = () => {
@@ -138,7 +195,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Preview and prepare a new profile picture
     if (profilePhoto) {
         profilePhoto.addEventListener("change", async () => {
             const file = profilePhoto.files[0];
@@ -172,15 +228,15 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Save personal information
     if (profileForm) {
-        profileForm.addEventListener("submit", (event) => {
+        profileForm.addEventListener("submit", event => {
             event.preventDefault();
 
             profile.fullName = fullNameInput.value.trim();
             profile.profession = professionInput.value.trim();
             profile.location = locationInput.value.trim();
             profile.bio = bioInput.value.trim();
+            profile.email = currentUser.email;
             profile.profilePhoto = selectedPhoto;
 
             if (!profile.createdAt) {
@@ -194,14 +250,12 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Render skills
     function renderSkills() {
-        renderSkillList(offeredList, skillsOffered, "offered");
-        renderSkillList(wantedList, skillsWanted, "wanted");
+        renderSkillList(offeredList, skillsOffered);
+        renderSkillList(wantedList, skillsWanted);
     }
 
-    // Create skill elements
-    function renderSkillList(container, skills, type) {
+    function renderSkillList(container, skills) {
         if (!container) return;
 
         container.innerHTML = "";
@@ -238,7 +292,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Add a skill without creating duplicates
     function addSkill(input, skills) {
         if (!input) return;
 
@@ -275,11 +328,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Allow Enter to add skills
-    [newSkillOffered, newSkillWanted].forEach((input) => {
+    [newSkillOffered, newSkillWanted].forEach(input => {
         if (!input) return;
 
-        input.addEventListener("keydown", (event) => {
+        input.addEventListener("keydown", event => {
             if (event.key !== "Enter") return;
 
             event.preventDefault();
@@ -292,7 +344,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Save skills
     if (saveSkillsBtn) {
         saveSkillsBtn.addEventListener("click", () => {
             profile.skillsOffered = [...skillsOffered];
@@ -304,40 +355,47 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Delete account
     if (deleteAccountBtn) {
         deleteAccountBtn.addEventListener("click", () => {
             const confirmed = confirm(
-                "Are you sure you want to delete your account? This will permanently remove your saved profile from this browser."
+                "Are you sure you want to delete your account? This will permanently remove your account and profile from this browser."
             );
 
             if (!confirmed) return;
 
-            localStorage.removeItem(PROFILE_KEY);
+            const savedUsers = JSON.parse(
+                localStorage.getItem(USERS_KEY)
+            ) || [];
 
-            alert("Your saved profile has been deleted.");
+            const updatedUsers = savedUsers.filter(
+                user => String(user.id) !== String(currentUser.id)
+            );
+
+            localStorage.setItem(USERS_KEY, JSON.stringify(updatedUsers));
+
+            localStorage.removeItem(PROFILE_KEY);
+            localStorage.removeItem(CURRENT_USER_KEY);
+
+            alert("Your account has been deleted.");
 
             window.location.href = "index.html";
         });
     }
 
-    // Mobile sidebar
     if (sidebarToggle && sidebar) {
         sidebarToggle.addEventListener("click", () => {
             sidebar.classList.toggle("active");
         });
     }
 
-    // Close sidebar after selecting a navigation link
     if (sidebar) {
-        sidebar.querySelectorAll("a").forEach((link) => {
+        sidebar.querySelectorAll("a").forEach(link => {
             link.addEventListener("click", () => {
                 sidebar.classList.remove("active");
             });
         });
     }
 
-    // Display dashboard statistics
     const totalRequests = document.getElementById("totalRequests");
     const activeExchanges = document.getElementById("activeExchanges");
     const skillMatches = document.getElementById("skillMatches");
@@ -346,5 +404,19 @@ document.addEventListener("DOMContentLoaded", () => {
     if (activeExchanges) activeExchanges.textContent = "0";
     if (skillMatches) skillMatches.textContent = "0";
 
+// Log out the current user
+if (logoutBtn) {
+    logoutBtn.addEventListener("click", (event) => {
+        event.preventDefault();
+
+        const confirmed = confirm("Are you sure you want to log out?");
+
+        if (!confirmed) return;
+
+        localStorage.removeItem("skillBridgeCurrentUser");
+
+        window.location.href = "index.html";
+    });
+}
     loadProfile();
 });
