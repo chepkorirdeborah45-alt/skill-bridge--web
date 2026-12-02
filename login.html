@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Log in to your SkillBridge account.">
+    <title>Login | SkillBridge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+
+    <main class="auth-page">
+
+        <section class="auth-container">
+
+            <div class="auth-form-panel">
+
+                <a href="index.html" class="auth-logo">SkillBridge</a>
+
+                <div class="auth-heading">
+                    <h1>Welcome Back!</h1>
+                    <p>Log in to continue your learning journey.</p>
+                </div>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-wrapper">
+    <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Enter your password"
+        required
+    >
+
+    <button type="button" id="togglePassword" class="password-toggle">
+        <i class="fa-solid fa-eye"></i>
+    </button>
+</div>
+                    </div>
+
+                    <div class="login-options">
+                        <label class="remember-option">
+                            <input type="checkbox" id="rememberMe">
+                            Remember me
+                        </label>
+
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+
+                    <div class="form-message" id="formMessage" role="alert"></div>
+
+                    <button type="submit" class="auth-button">
+                        Log In
+                    </button>
+
+                </form>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <a href="register.html">Create Account</a>
+                </p>
+
+                <p class="auth-note">
+                    Welcome back to a community built around sharing and learning.
+                </p>
+
+            </div>
+
+            <aside class="auth-welcome-panel">
+
+                <div class="welcome-content">
+
+                    <span class="welcome-label">WELCOME TO SKILLBRIDGE</span>
+
+                    <h2>Share Your Skills. Discover New Possibilities.</h2>
+
+                    <p>
+                        Connect with people who have something to teach
+                        and something to learn. Your next opportunity
+                        starts with sharing knowledge.
+                    </p>
+
+                    <a href="index.html" class="welcome-link">
+                        Explore SkillBridge <span>→</span>
+                    </a>
+
+                    <a href="index.html" class="back-website-btn">
+                        ← Back to Website
+                    </a>
+
+                </div>
+
+                <div class="welcome-bottom">
+                    <p>Learn together. Grow together.</p>
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

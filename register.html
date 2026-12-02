@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your SkillBridge account and start exchanging skills.">
+    <title>Create Account | SkillBridge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+
+    <main class="auth-page">
+
+        <section class="auth-container">
+
+            <div class="auth-form-panel">
+
+                <a href="index.html" class="auth-logo">SkillBridge</a>
+
+                <div class="auth-heading">
+                    <h1>Create Account</h1>
+                    <p>Join SkillBridge and start sharing your knowledge.</p>
+                </div>
+
+                <form id="registerForm">
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName"
+                            placeholder="Enter your full name"
+                            autocomplete="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password"
+                            placeholder="Create a password"
+                            minlength="8" autocomplete="new-password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword"
+                            placeholder="Confirm your password"
+                            minlength="8" autocomplete="new-password" required>
+                    </div>
+
+                    <div class="form-message" id="formMessage" role="alert"></div>
+
+                    <button type="submit" class="auth-button">
+                        Create Account
+                    </button>
+
+                </form>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <a href="login.html">Log in</a>
+                </p>
+
+                <p class="auth-note">
+                    By registering, you agree to use SkillBridge respectfully and responsibly.
+                </p>
+
+            </div>
+
+            <aside class="auth-welcome-panel">
+
+                <div class="welcome-content">
+                    <span class="welcome-label">WELCOME TO SKILLBRIDGE</span>
+
+                    <h2>Share Your Skills. Discover New Possibilities.</h2>
+
+                    <p>
+                        Connect with people who have something to teach
+                        and something to learn. Your next opportunity
+                        starts with sharing knowledge.
+                    </p>
+
+                    <a href="index.html" class="welcome-link">
+                        Explore SkillBridge <span>→</span>
+                    </a>
+                    
+                    
+                </div>
+
+                <div class="welcome-bottom">
+                    <p>Learn together. Grow together.</p>
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <script src="js/register.js"></script>
+</body>
+</html>

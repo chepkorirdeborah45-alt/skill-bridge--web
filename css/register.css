@@ -1,0 +1,359 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "DM Sans", sans-serif;
+    background: #392722;
+    color: #392722;
+}
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 1120px;
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 38% 62%;
+    background: #FFFFFF;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.auth-form-panel {
+    padding: 45px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #FFFFFF;
+}
+
+.auth-logo {
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: #A73D47;
+    text-decoration: none;
+    margin-bottom: 35px;
+}
+
+.auth-heading {
+    margin-bottom: 28px;
+}
+
+.auth-heading h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
+    margin: 0 0 9px;
+    color: #392722;
+}
+
+.auth-heading p {
+    color: #806C64;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 45px;
+    padding: 0 13px;
+    border: 1px solid #E8DDD5;
+    border-radius: 7px;
+    background: #FFF6ED;
+    color: #392722;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input::placeholder {
+    color: #A9958D;
+}
+
+.form-group input:focus {
+    border-color: #DC737F;
+    box-shadow: 0 0 0 3px rgba(220, 115, 127, 0.12);
+}
+
+.auth-button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 25px;
+    background: #A73D47;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-button:hover {
+    background: #DC737F;
+    transform: translateY(-2px);
+}
+
+.auth-switch {
+    font-size: 13px;
+    color: #806C64;
+    margin-top: 23px;
+    text-align: center;
+}
+
+.auth-switch a {
+    color: #A73D47;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    color: #DC737F;
+}
+
+.auth-note {
+    font-size: 11px;
+    color: #A9958D;
+    line-height: 1.6;
+    text-align: center;
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+
+.auth-welcome-panel {
+    position: relative;
+    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 65px 45px;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(57, 39, 34, 0.88),
+            rgba(167, 61, 71, 0.35)
+        ),
+        url("/images/lea.jpg")
+        center / cover no-repeat;
+    color: #FFFFFF;
+}
+
+
+
+.welcome-content {
+    max-width: 470px;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #F4E6DC;
+}
+
+.welcome-content h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.2;
+    margin: 25px 0 18px;
+    color: #FFFFFF;
+}
+
+.welcome-content p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #F4E6DC;
+    max-width: 420px;
+}
+
+.welcome-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid #FFFFFF;
+    padding-bottom: 6px;
+}
+
+.welcome-link span {
+    font-size: 20px;
+}
+
+.welcome-bottom {
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-bottom p {
+    font-family: "Playfair Display", serif;
+    font-size: 19px;
+    color: #FFFFFF;
+}
+
+.form-message {
+    display: none;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.form-message.error {
+    display: block;
+    background: #FCE8E8;
+    color: #A73D47;
+}
+
+.form-message.success {
+    display: block;
+    background: #F4E6DC;
+    color: #392722;
+}
+
+@media (max-width: 850px) {
+    .auth-page {
+        padding: 25px 15px;
+    }
+
+    .auth-container {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+    }
+
+    .auth-welcome-panel {
+        min-height: 300px;
+        padding: 35px;
+    }
+
+    .welcome-content h2 {
+        font-size: 32px;
+        margin: 15px 0;
+    }
+
+    .welcome-bottom {
+        margin-top: 30px;
+    }
+
+    .auth-form-panel {
+        padding: 35px 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-page {
+        padding: 15px 10px;
+    }
+
+    .auth-form-panel {
+        padding: 30px 22px;
+    }
+
+    .auth-welcome-panel {
+        min-height: 270px;
+        padding: 28px 22px;
+    }
+
+    .auth-heading h1 {
+        font-size: 24px;
+    }
+
+    .welcome-content h2 {
+        font-size: 27px;
+    }
+}
+
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0 20px;
+    font-size: 12px;
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #806C64;
+    cursor: pointer;
+}
+
+.remember-option input {
+    accent-color: #A73D47;
+}
+
+.forgot-password {
+    color: #A73D47;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot-password:hover {
+    color: #DC737F;
+}
+
+@media (max-width: 380px) {
+    .login-options {
+        flex-wrap: wrap;
+    }
+}
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 45px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #806C64;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.password-toggle:hover {
+    color: #A73D47;
+}
