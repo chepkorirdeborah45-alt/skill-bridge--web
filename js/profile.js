@@ -223,7 +223,7 @@ if (profileForm) {
 
             alert("Your profile has been saved successfully!");
 
-            window.location.href = "my-profile.html";
+            window.location.href = "dashboard.html";
 
         } catch (error) {
             console.error("Profile save error:", error);
