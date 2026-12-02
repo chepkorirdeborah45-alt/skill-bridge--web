@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View your SkillBridge profile.">
+    <title>My Profile | SkillBridge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/my-profile.css">
+</head>
+<body id="top">
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">SkillBridge</a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore Skills</a>
+                <a href="matches.html">Find Matches</a>
+                <a href="profile.html">Edit Profile</a>
+                <a href="my-profile.html" class="active">My Profile</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="my-profile-hero">
+            <span class="section-tag">YOUR SKILLBRIDGE SPACE</span>
+            <h1>Your Learning Profile</h1>
+            <p>Show the world what you can teach and what you're excited to learn.</p>
+        </section>
+
+        <section class="profile-display-section">
+            <div class="profile-display-container" id="profileDisplay">
+
+                <div class="empty-profile" id="emptyProfile" hidden>
+                    <h2>No profile found yet</h2>
+                    <p>Create your profile to start connecting with people who share your interests.</p>
+                    <a href="profile.html" class="profile-action-btn">Create My Profile</a>
+                </div>
+
+                <div class="profile-content" id="profileContent" hidden>
+                    <div class="profile-cover"></div>
+
+                    <div class="profile-main">
+                        <div class="display-photo" id="displayPhoto">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <div class="profile-heading">
+                            <div>
+                                <h2 id="displayName"></h2>
+                                <p id="displayProfession"></p>
+                                <span id="displayLocation"></span>
+                            </div>
+
+                            <a href="profile.html" class="profile-action-btn">Edit Profile</a>
+                        </div>
+
+                        <div class="profile-about">
+                            <h3>About Me</h3>
+                            <p id="displayBio"></p>
+                        </div>
+
+                        <div class="profile-skills">
+                            <div class="skill-column">
+                                <h3>Skills I Can Teach</h3>
+                                <div class="skill-tags" id="displaySkillsOffered"></div>
+                            </div>
+
+                            <div class="skill-column">
+                                <h3>Skills I Want to Learn</h3>
+                                <div class="skill-tags" id="displaySkillsWanted"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 SkillBridge. Built for people who love sharing knowledge.</p>
+    </footer>
+
+    <script src="https://kit.fontawesome.com/YOUR_KIT_CODE.js" crossorigin="anonymous"></script>
+    <script src="js/my-profile.js"></script>
+</body>
+</html>
