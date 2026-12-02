@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your SkillBridge profile and connect with people for skill exchange.">
+    <title>Create Your Profile | SkillBridge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body id="top">
+
+    <div class="announcement-bar">
+        Your skills have value. Share them with the world.
+    </div>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">Skill<span>Bridge.</span></a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explore.html">Explore Skills</a></li>
+                <li><a href="matches.html">Find Matches</a></li>
+                <li><a href="index.html#how-it-works">How It Works</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="login.html">Log In</a>
+                <a href="profile.html" class="btn">Join Now</a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="profile-hero">
+            <span class="section-tag">JOIN THE COMMUNITY</span>
+            <h1>Build Your <span>SkillBridge Profile.</span></h1>
+            <p>Tell us about yourself, share what you know and discover what you could learn from others.</p>
+        </section>
+
+        <section class="profile-section">
+            <div class="profile-form-container">
+
+                <div class="profile-form-heading">
+                    <h2>Tell Us About Yourself</h2>
+                    <p>Complete your profile to help us find compatible learning partners.</p>
+                </div>
+
+                <form id="profileForm">
+
+
+<div class="form-section photo-section">
+    <h3><i class="fa-solid fa-camera"></i> Profile Picture</h3>
+
+    <div class="profile-photo-upload">
+        <div class="profile-photo-preview" id="photoPreview">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+        <div class="photo-upload-info">
+            <label for="profilePhoto" class="photo-upload-btn">
+                <i class="fa-solid fa-upload"></i>
+                Choose Photo
+            </label>
+
+            <input
+                type="file"
+                id="profilePhoto"
+                name="profilePhoto"
+                accept="image/*"
+            >
+
+            <p>Upload a clear photo of yourself.</p>
+            <small>JPG, PNG or WEBP. Maximum size: 5MB.</small>
+        </div>
+    </div>
+</div>
+                    <div class="form-section">
+                        <h3><i class="fa-solid fa-user"></i> Personal Information</h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="location">Location</label>
+                                <input type="text" id="location" name="location" placeholder="e.g. Nairobi, Kenya" required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="profession">Profession or Current Role</label>
+                                <input type="text" id="profession" name="profession" placeholder="e.g. Student, Chef, Web Developer">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="bio">About Me</label>
+                                <textarea id="bio" name="bio" rows="5" placeholder="Introduce yourself and tell others about your interests..." required></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fa-solid fa-chalkboard-user"></i> Skills I Can Teach</h3>
+                        <p class="form-description">List the skills you are confident sharing with someone else.</p>
+
+                        <div class="form-group">
+                            <label for="skillsOffered">Your Skills</label>
+                            <input type="text" id="skillsOffered" name="skillsOffered" placeholder="e.g. HTML, Photography, Cooking" required>
+                            <small>Separate each skill with a comma.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fa-solid fa-book-open"></i> Skills I Want to Learn</h3>
+                        <p class="form-description">What would you like someone to teach you?</p>
+
+                        <div class="form-group">
+                            <label for="skillsWanted">Learning Goals</label>
+                            <input type="text" id="skillsWanted" name="skillsWanted" placeholder="e.g. JavaScript, Baking, Graphic Design" required>
+                            <small>Separate each skill with a comma.</small>
+                        </div>
+                    </div>
+
+                    <div class="profile-form-actions">
+                        <button type="submit" class="btn">
+                            Create My Profile
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">Skill<span>Bridge.</span></a>
+                <p>Connecting people through shared knowledge, meaningful exchanges and lifelong learning.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Explore</h3>
+                <a href="explore.html">Browse Skills</a>
+                <a href="matches.html">Find Partners</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Company</h3>
+                <a href="index.html#about">About Us</a>
+                <a href="index.html#faq">FAQs</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Account</h3>
+                <a href="login.html">Log In</a>
+                <a href="profile.html">Join SkillBridge</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 SkillBridge. All rights reserved.</p>
+            <a href="#top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+    <script src="js/profile.js"></script>
+</body>
+</html>
