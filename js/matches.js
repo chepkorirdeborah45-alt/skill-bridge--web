@@ -92,6 +92,32 @@ document.addEventListener("DOMContentLoaded", () => {
         })[character]);
     }
 
+    // Create a notification for another member
+    function createNotification(recipientId, notification) {
+        const notificationKey = `skillBridgeNotifications_${recipientId}`;
+
+        const notifications = readStorage(notificationKey, []);
+
+        if (!Array.isArray(notifications)) return;
+
+        const newNotification = {
+            id: `notification-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+            title: notification.title,
+            message: notification.message,
+            type: notification.type || "general",
+            link: notification.link || "",
+            read: false,
+            createdAt: new Date().toISOString()
+        };
+
+        notifications.unshift(newNotification);
+
+        localStorage.setItem(
+            notificationKey,
+            JSON.stringify(notifications)
+        );
+    }
+
     // Identify partner categories using their skills
     function getCategory(profile) {
         const details = [
@@ -430,10 +456,15 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        const senderName =
+            senderProfile.fullName ||
+            currentUser.fullName ||
+            "A SkillBridge member";
+
         const request = {
             id: `${currentUser.id}-${recipient.id}-${Date.now()}`,
             senderId: currentUser.id,
-            senderName: currentUser.fullName || senderProfile.fullName,
+            senderName,
             senderEmail: currentUser.email,
 
             recipientId: recipient.id,
@@ -456,6 +487,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 REQUESTS_KEY,
                 JSON.stringify(requests)
             );
+
+            try {
+                createNotification(recipient.id, {
+                    title: "New Exchange Request",
+                    message: `${senderName} wants to exchange skills with you.`,
+                    type: "request",
+                    link: "dashboard.html#exchangeSection"
+                });
+            } catch (notificationError) {
+                console.error(
+                    "Exchange request saved, but notification could not be created:",
+                    notificationError
+                );
+            }
 
             button.innerHTML =
                 'Request Sent <i class="fa-solid fa-check"></i>';

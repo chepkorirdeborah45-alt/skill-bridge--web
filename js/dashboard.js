@@ -422,6 +422,35 @@ document.addEventListener("DOMContentLoaded", () => {
         })[character]);
     }
 
+    // Create a notification for another member
+    function createNotification(recipientId, notification) {
+        try {
+            const notificationKey = `skillBridgeNotifications_${recipientId}`;
+            const notifications = readStorage(notificationKey, []);
+
+            if (!Array.isArray(notifications)) return;
+
+            const newNotification = {
+                id: `notification-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+                title: notification.title,
+                message: notification.message,
+                type: notification.type,
+                link: notification.link || "dashboard.html#exchangeSection",
+                read: false,
+                createdAt: new Date().toISOString()
+            };
+
+            notifications.unshift(newNotification);
+
+            localStorage.setItem(
+                notificationKey,
+                JSON.stringify(notifications)
+            );
+        } catch (error) {
+            console.error("Could not create notification:", error);
+        }
+    }
+
     function formatSkills(skills) {
         if (!Array.isArray(skills) || skills.length === 0) {
             return "Not specified";
@@ -672,7 +701,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Handle exchange request actions
+    // Handle exchange request actions and notifications
     [incomingContainer, sentContainer, activeContainer].forEach(container => {
         if (!container) return;
 
@@ -706,6 +735,29 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             if (saveRequests(requests)) {
+                if (action === "accept" || action === "reject") {
+                    const memberName =
+                        profile.fullName ||
+                        currentUser.fullName ||
+                        "A SkillBridge member";
+
+                    const accepted = action === "accept";
+
+                    createNotification(request.senderId, {
+                        title: accepted
+                            ? "Exchange Request Accepted"
+                            : "Exchange Request Declined",
+
+                        message: accepted
+                            ? `${memberName} accepted your skill exchange request.`
+                            : `${memberName} declined your skill exchange request.`,
+
+                        type: accepted ? "accepted" : "rejected",
+
+                        link: "dashboard.html#exchangeSection"
+                    });
+                }
+
                 renderExchangeRequests();
             }
         });
