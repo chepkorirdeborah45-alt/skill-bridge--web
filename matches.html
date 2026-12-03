@@ -48,11 +48,14 @@
         <section class="matches-hero">
             <div class="matches-hero-content">
                 <span class="section-tag">YOUR NEXT LEARNING CONNECTION</span>
+
                 <h1>Find Your Perfect <span>Skill Partner.</span></h1>
+
                 <p>
                     Meet people who have the knowledge you need
                     and share the skills you already possess.
                 </p>
+
                 <a href="#partners" class="btn">
                     Discover Partners
                     <i class="fa-solid fa-arrow-right"></i>
@@ -61,15 +64,24 @@
         </section>
 
         <section class="matching-section" id="partners">
+
             <div class="matching-heading">
                 <span class="section-tag">SKILL EXCHANGE COMMUNITY</span>
                 <h2>People You Can Learn With</h2>
-                <p>Discover potential partners and find opportunities to exchange knowledge.</p>
+                <p>
+                    Discover potential partners and find opportunities
+                    to exchange knowledge.
+                </p>
             </div>
 
             <div class="match-search">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="search" id="matchSearch" placeholder="Search by name or skill...">
+                <input
+                    type="search"
+                    id="matchSearch"
+                    placeholder="Search by name or skill..."
+                    aria-label="Search skill partners"
+                >
             </div>
 
             <div class="match-filters">
@@ -89,133 +101,31 @@
                 <p id="matchCount">Showing all partners</p>
             </div>
 
-           
-<div class="partners-grid" id="partnersGrid">
-
-    <article class="match-card"
-        data-category="culinary"
-        data-name="grace wanjiku chef cooking baking photography"
-        data-offers="cooking,baking"
-        data-wants="photography">
-
-        <div class="match-card-image">
-            <img src="images/chef.jpg" alt="Grace Wanjiku">
-            <span class="match-status">Potential Match</span>
-        </div>
-
-        <div class="match-card-content">
-            <div class="partner-meta">
-                <h3>Grace Wanjiku</h3>
-                <span><i class="fa-solid fa-location-dot"></i> Nairobi</span>
-            </div>
-
-            <p class="partner-profession">Professional Chef</p>
-
-            <div class="match-skills">
-                <div>
-                    <span>CAN TEACH</span>
-                    <p>Cooking, Baking</p>
-                </div>
-                <div>
-                    <span>WANTS TO LEARN</span>
-                    <p>Photography</p>
-                </div>
-            </div>
-
-            <button class="exchange-btn" type="button" data-partner="Grace Wanjiku">
-                Request Exchange <i class="fa-solid fa-arrow-right"></i>
-            </button>
-        </div>
-    </article>
-
-    <article class="match-card"
-        data-category="creative"
-        data-name="brian otieno photographer photography cooking"
-        data-offers="photography,videography"
-        data-wants="cooking">
-
-        <div class="match-card-image">
-            <img src="images/photography.jpg" alt="Brian Otieno">
-            <span class="match-status">Potential Match</span>
-        </div>
-
-        <div class="match-card-content">
-            <div class="partner-meta">
-                <h3>Brian Otieno</h3>
-                <span><i class="fa-solid fa-location-dot"></i> Kisumu</span>
-            </div>
-
-            <p class="partner-profession">Photographer</p>
-
-            <div class="match-skills">
-                <div>
-                    <span>CAN TEACH</span>
-                    <p>Photography, Videography</p>
-                </div>
-                <div>
-                    <span>WANTS TO LEARN</span>
-                    <p>Cooking</p>
-                </div>
-            </div>
-
-            <button class="exchange-btn" type="button" data-partner="Brian Otieno">
-                Request Exchange <i class="fa-solid fa-arrow-right"></i>
-            </button>
-        </div>
-    </article>
-
-    <article class="match-card"
-        data-category="technology"
-        data-name="alex mwangi developer javascript graphic design"
-        data-offers="javascript,web development"
-        data-wants="graphic design">
-
-        <div class="match-card-image">
-            <img src="images/front-end dev.jpg" alt="Alex Mwangi">
-            <span class="match-status">Potential Match</span>
-        </div>
-
-        <div class="match-card-content">
-            <div class="partner-meta">
-                <h3>Alex Mwangi</h3>
-                <span><i class="fa-solid fa-location-dot"></i> Mombasa</span>
-            </div>
-
-            <p class="partner-profession">Web Developer</p>
-
-            <div class="match-skills">
-                <div>
-                    <span>CAN TEACH</span>
-                    <p>JavaScript, Web Development</p>
-                </div>
-                <div>
-                    <span>WANTS TO LEARN</span>
-                    <p>Graphic Design</p>
-                </div>
-            </div>
-
-            <button class="exchange-btn" type="button" data-partner="Alex Mwangi">
-                Request Exchange <i class="fa-solid fa-arrow-right"></i>
-            </button>
-        </div>
-    </article>
-
-
+            <div class="partners-grid" id="partnersGrid">
+                <!-- Registered member cards are generated by matches.js. -->
             </div>
 
             <div class="no-matches" id="noMatches" hidden>
                 <i class="fa-solid fa-user-group"></i>
                 <h3>No partners found</h3>
-                <p>Try searching for another skill or choosing a different category.</p>
+                <p>
+                    Try searching for another skill or choosing
+                    a different category.
+                </p>
             </div>
+
         </section>
     </main>
 
     <footer class="footer">
         <div class="footer-container">
+
             <div class="footer-brand">
                 <a href="index.html" class="footer-logo">Skill<span>Bridge.</span></a>
-                <p>Connecting people through shared knowledge, meaningful exchanges and lifelong learning.</p>
+                <p>
+                    Connecting people through shared knowledge,
+                    meaningful exchanges and lifelong learning.
+                </p>
             </div>
 
             <div class="footer-links">
@@ -235,14 +145,19 @@
                 <a href="login.html">Log In</a>
                 <a href="register.html">Join SkillBridge</a>
             </div>
+
         </div>
 
         <div class="footer-bottom">
             <p>&copy; 2026 SkillBridge. All rights reserved.</p>
-            <a href="#top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+            <a href="#top">
+                Back to top
+                <i class="fa-solid fa-arrow-up"></i>
+            </a>
         </div>
     </footer>
 
     <script src="js/matches.js"></script>
+
 </body>
 </html>

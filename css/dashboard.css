@@ -855,3 +855,249 @@
         align-items: flex-start;
     }
 }
+
+/* Exchange Management */
+.exchange-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #EADCD4;
+}
+
+.exchange-tab {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 16px;
+    background: #F4E6DC;
+    color: #806C64;
+    border: none;
+    border-radius: 8px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.exchange-tab span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    background: #FFFFFF;
+    color: #A73D47;
+    border-radius: 20px;
+    font-size: 0.7rem;
+}
+
+.exchange-tab:hover,
+.exchange-tab.active {
+    background: #A73D47;
+    color: #FFFFFF;
+}
+
+.exchange-tab.active span {
+    background: #FFFFFF;
+    color: #A73D47;
+}
+
+.exchange-panel {
+    display: none;
+}
+
+.exchange-panel.active {
+    display: block;
+}
+
+.exchange-empty {
+    padding: 35px 20px;
+    background: #FFFFFF;
+    border: 1px dashed #E1ACA0;
+    border-radius: 12px;
+    color: #806C64;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.exchange-empty:empty {
+    display: none;
+}
+
+.exchange-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.exchange-card {
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #F0E3DB;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px rgba(57, 39, 34, 0.04);
+}
+
+.exchange-card-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 18px;
+}
+
+.exchange-avatar {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #F4E6DC;
+    color: #A73D47;
+    border-radius: 50%;
+    font-weight: 700;
+    overflow: hidden;
+}
+
+.exchange-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.exchange-person h3 {
+    margin-bottom: 5px;
+    color: #392722;
+    font-size: 0.95rem;
+}
+
+.exchange-person p {
+    color: #806C64;
+    font-size: 0.75rem;
+}
+
+.exchange-skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.exchange-skill {
+    padding: 12px;
+    background: #FFF6ED;
+    border-radius: 8px;
+}
+
+.exchange-skill span {
+    display: block;
+    margin-bottom: 7px;
+    color: #A73D47;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.exchange-skill p {
+    color: #392722;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.exchange-card-status {
+    display: inline-block;
+    padding: 6px 11px;
+    background: #F4E6DC;
+    color: #A73D47;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.exchange-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.exchange-actions button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 7px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.exchange-accept {
+    background: #A73D47;
+    color: #FFFFFF;
+}
+
+.exchange-accept:hover {
+    background: #87313A;
+}
+
+.exchange-reject,
+.exchange-cancel {
+    background: #F4E6DC;
+    color: #392722;
+}
+
+.exchange-reject:hover,
+.exchange-cancel:hover {
+    background: #E1ACA0;
+}
+
+@media (max-width: 750px) {
+    .exchange-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .exchange-tabs {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .exchange-tab {
+        justify-content: space-between;
+    }
+
+    .exchange-skills {
+        grid-template-columns: 1fr;
+    }
+
+    .exchange-card {
+        padding: 17px;
+    }
+}
+.exchange-chat-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 22px;
+    background: #A73D47;
+    color: #FFFFFF !important;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.exchange-chat-btn:hover {
+    background: #DC737F;
+    transform: translateY(-2px);
+}

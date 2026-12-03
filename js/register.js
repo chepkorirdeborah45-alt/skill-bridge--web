@@ -25,9 +25,16 @@ registerForm.addEventListener("submit", (event) => {
         return;
     }
 
-    const users = JSON.parse(localStorage.getItem("skillBridgeUsers")) || [];
+    let users = [];
 
-    const existingUser = users.find((user) => user.email === email);
+    try {
+        users = JSON.parse(localStorage.getItem("skillBridgeUsers")) || [];
+    } catch (error) {
+        showMessage("Unable to access saved accounts.", "error");
+        return;
+    }
+
+    const existingUser = users.find(user => user.email === email);
 
     if (existingUser) {
         showMessage("An account with this email already exists.", "error");
@@ -41,10 +48,6 @@ registerForm.addEventListener("submit", (event) => {
         password
     };
 
-    users.push(newUser);
-
-    localStorage.setItem("skillBridgeUsers", JSON.stringify(users));
-
     const profile = {
         fullName,
         email,
@@ -56,24 +59,25 @@ registerForm.addEventListener("submit", (event) => {
         profilePhoto: "",
         createdAt: new Date().toISOString()
     };
-localStorage.setItem(
-    `skillBridgeProfile_${newUser.id}`,
-    JSON.stringify(profile)
-);
-   
-    localStorage.setItem("skillBridgeCurrentUser", JSON.stringify({
-        id: newUser.id,
-        fullName: newUser.fullName,
-        email: newUser.email
-    }));
 
-    showMessage("Registration successful! Redirecting...", "success");
-showMessage("Registration successful! Please log in.", "success");
+    users.push(newUser);
 
-setTimeout(() => {
-    window.location.href = "login.html";
-}, 1000);
-    
+    try {
+        localStorage.setItem("skillBridgeUsers", JSON.stringify(users));
+        localStorage.setItem(
+            `skillBridgeProfile_${newUser.id}`,
+            JSON.stringify(profile)
+        );
+    } catch (error) {
+        showMessage("Could not save your account. Please try again.", "error");
+        return;
+    }
+
+    showMessage("Registration successful! Please log in.", "success");
+
+    setTimeout(() => {
+        window.location.href = "login.html";
+    }, 1000);
 });
 
 function showMessage(message, type) {

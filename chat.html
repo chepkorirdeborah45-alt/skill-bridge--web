@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chat with your SkillBridge learning partners.">
+    <title>Messages | SkillBridge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chat.css">
+</head>
+
+<body>
+    <main class="messaging-page">
+
+        <header class="messaging-header">
+            <a href="dashboard.html" class="back-dashboard">
+                <i class="fa-solid fa-arrow-left"></i>
+                Dashboard
+            </a>
+
+            <a href="index.html" class="chat-logo">
+                Skill<span>Bridge</span>
+            </a>
+        </header>
+
+        <section class="messaging-layout">
+
+            <aside class="conversations-sidebar">
+                <div class="sidebar-heading">
+                    <h1>Messages</h1>
+                    <span id="conversationCount">0</span>
+                </div>
+
+                <div class="conversation-search">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="search" id="conversationSearch"
+                        placeholder="Search conversations...">
+                </div>
+
+                <div class="conversation-list" id="conversationList">
+                    <div class="conversation-empty">
+                        Your conversations will appear here.
+                    </div>
+                </div>
+            </aside>
+
+            <section class="chat-area">
+
+                <div class="chat-empty-state" id="chatEmptyState">
+                    <i class="fa-regular fa-comments"></i>
+                    <h2>Your conversations</h2>
+                    <p>Select a skill exchange partner to start chatting.</p>
+                </div>
+
+                <div class="chat-content" id="chatContent" hidden>
+
+                    <div class="chat-partner-header">
+                        <div class="chat-partner-avatar" id="partnerAvatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <div class="chat-partner-info">
+                            <h2 id="partnerName">Select a partner</h2>
+                            <p id="partnerStatus">Offline</p>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages">
+                    </div>
+
+                    <form class="chat-form" id="chatForm">
+                        <input
+                            type="text"
+                            id="messageInput"
+                            placeholder="Write a message..."
+                            autocomplete="off"
+                            maxlength="1000"
+                            required
+                        >
+
+                        <button type="submit" aria-label="Send message">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Send
+                        </button>
+                    </form>
+
+                </div>
+            </section>
+
+        </section>
+
+        <footer class="chat-footer">
+            <p>&copy; 2026 SkillBridge. Learn, Share, Grow.</p>
+        </footer>
+
+    </main>
+
+    <script src="js/chat.js"></script>
+</body>
+</html>

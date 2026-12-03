@@ -18,436 +18,485 @@
 
 <body>
 
-    <div class="dashboard-layout">
+<div class="dashboard-layout">
 
-        <!-- Sidebar -->
-        <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar">
 
-            <a href="index.html" class="dashboard-logo">
-                Skill<span>Bridge</span>
+        <a href="index.html" class="dashboard-logo">
+            Skill<span>Bridge</span>
+        </a>
+
+        <div class="sidebar-profile">
+            <div class="sidebar-avatar" id="sidebarAvatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="sidebar-user-info">
+                <h3 id="sidebarName">Your Name</h3>
+                <p>SkillBridge Member</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <a href="dashboard.html" class="sidebar-link active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
             </a>
 
-            <div class="sidebar-profile">
-                <div class="sidebar-avatar" id="sidebarAvatar">
-                    <i class="fa-solid fa-user"></i>
-                </div>
+            <a href="explore.html" class="sidebar-link">
+                <i class="fa-solid fa-compass"></i>
+                <span>Explore Skills</span>
+            </a>
 
-                <div class="sidebar-user-info">
-                    <h3 id="sidebarName">Your Name</h3>
-                    <p>SkillBridge Member</p>
+            <a href="matches.html" class="sidebar-link">
+                <i class="fa-solid fa-people-arrows-left-right"></i>
+                <span>Find Matches</span>
+            </a>
+
+            <a href="#exchangeSection" class="sidebar-link">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Exchange Requests</span>
+            </a>
+
+            <p class="nav-label">MY ACCOUNT</p>
+
+            <a href="#profileSection" class="sidebar-link">
+                <i class="fa-solid fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="#skillsSection" class="sidebar-link">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>My Skills</span>
+            </a>
+
+            <a href="#accountSettings" class="sidebar-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Account Settings</span>
+            </a>
+
+            <a href="#" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Log Out</span>
+            </a>
+
+            <a href="index.html" class="sidebar-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Website</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h4>Keep Growing!</h4>
+                <p>Share your knowledge and learn something new every day.</p>
+                <a href="explore.html">Explore Skills</a>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div class="header-left">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>My Dashboard</h2>
+                    <p>Manage your SkillBridge account</p>
                 </div>
             </div>
 
-            <nav class="sidebar-nav">
-
-                <p class="nav-label">MAIN MENU</p>
-
-                <a href="dashboard.html" class="sidebar-link active">
-                    <i class="fa-solid fa-house"></i>
-                    <span>Dashboard</span>
+            <div class="header-right">
+                <a href="index.html" class="website-link">
+                    <i class="fa-solid fa-globe"></i>
+                    Visit Website
                 </a>
 
-                <a href="explore.html" class="sidebar-link">
-                    <i class="fa-solid fa-compass"></i>
-                    <span>Explore Skills</span>
-                </a>
-
-                <a href="matches.html" class="sidebar-link">
-                    <i class="fa-solid fa-people-arrows-left-right"></i>
-                    <span>Find Matches</span>
-                </a>
-
-                <a href="requests.html" class="sidebar-link">
-                    <i class="fa-solid fa-paper-plane"></i>
-                    <span>Exchange Requests</span>
-                </a>
-
-                <p class="nav-label">MY ACCOUNT</p>
-
-                <a href="#profileSection" class="sidebar-link">
+                <div class="header-avatar" id="headerAvatar">
                     <i class="fa-solid fa-user"></i>
-                    <span>My Profile</span>
-                </a>
+                </div>
+            </div>
 
-                <a href="#skillsSection" class="sidebar-link">
-                    <i class="fa-solid fa-lightbulb"></i>
-                    <span>My Skills</span>
-                </a>
+        </header>
 
-                <a href="#accountSettings" class="sidebar-link">
-                    <i class="fa-solid fa-gear"></i>
-                    <span>Account Settings</span>
-                </a>
-                <a href="#" id="logoutBtn">
-    <i class="fa-solid fa-right-from-bracket"></i>
-    <span>Log Out</span>
-</a>
+        <div class="dashboard-content">
 
-                <a href="index.html" class="sidebar-link">
-                    <i class="fa-solid fa-arrow-left"></i>
-                    <span>Back to Website</span>
-                </a>
+            <section class="welcome-section">
 
-            </nav>
+                <div class="welcome-text">
+                    <p class="welcome-label">YOUR PERSONAL SPACE</p>
 
-            <div class="sidebar-bottom">
-                <div class="sidebar-help">
+                    <h1>Welcome back, <span id="welcomeName">Learner</span>!</h1>
+
+                    <p>
+                        Manage your profile, update your skills and continue
+                        building meaningful learning connections.
+                    </p>
+                </div>
+
+                <div class="welcome-icon">
                     <i class="fa-solid fa-graduation-cap"></i>
-                    <h4>Keep Growing!</h4>
-                    <p>Share your knowledge and learn something new every day.</p>
-                    <a href="explore.html">Explore Skills</a>
                 </div>
-            </div>
 
-        </aside>
+            </section>
 
-        <!-- Main Dashboard -->
-        <main class="dashboard-main">
+            <!-- Profile Management -->
+            <section class="dashboard-section" id="profileSection">
 
-            <!-- Header -->
-            <header class="dashboard-header">
-
-                <div class="header-left">
-                    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
-                        <i class="fa-solid fa-bars"></i>
-                    </button>
-
+                <div class="section-heading">
                     <div>
-                        <h2>My Dashboard</h2>
-                        <p>Manage your SkillBridge account</p>
+                        <h2>My Profile</h2>
+                        <p>Manage your personal information and profile picture.</p>
                     </div>
+
+                    <span class="section-tag">PERSONAL INFORMATION</span>
                 </div>
 
-                <div class="header-right">
-                    <a href="index.html" class="website-link">
-                        <i class="fa-solid fa-globe"></i>
-                        Visit Website
-                    </a>
+                <div class="profile-management-card">
 
-                    <div class="header-avatar" id="headerAvatar">
-                        <i class="fa-solid fa-user"></i>
-                    </div>
-                </div>
+                    <div class="profile-picture-section">
 
-            </header>
-
-            <div class="dashboard-content">
-
-                <!-- Welcome Section -->
-                <section class="welcome-section">
-
-                    <div class="welcome-text">
-                        <p class="welcome-label">YOUR PERSONAL SPACE</p>
-
-                        <h1>Welcome back, <span id="welcomeName">Learner</span>!</h1>
-
-                        <p>
-                            Manage your profile, update your skills and continue
-                            building meaningful learning connections.
-                        </p>
-                    </div>
-
-                    <div class="welcome-icon">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                    </div>
-
-                </section>
-
-                <!-- Profile Management -->
-                <section class="dashboard-section" id="profileSection">
-
-                    <div class="section-heading">
-                        <div>
-                            <h2>My Profile</h2>
-                            <p>Manage your personal information and profile picture.</p>
+                        <div class="profile-picture-preview" id="profilePhotoPreview">
+                            <i class="fa-solid fa-user"></i>
                         </div>
 
-                        <span class="section-tag">PERSONAL INFORMATION</span>
-                    </div>
+                        <div class="profile-picture-info">
+                            <h3>Profile Picture</h3>
 
-                    <div class="profile-management-card">
+                            <p>
+                                Add a photo so other learners can recognize you.
+                            </p>
 
-                        <!-- Profile Picture -->
-                        <div class="profile-picture-section">
+                            <label for="profilePhoto" class="upload-photo-btn">
+                                <i class="fa-solid fa-camera"></i>
+                                Change Photo
+                            </label>
 
-                            <div class="profile-picture-preview" id="profilePhotoPreview">
-                                <i class="fa-solid fa-user"></i>
-                            </div>
+                            <input
+                                type="file"
+                                id="profilePhoto"
+                                accept="image/jpeg,image/png,image/webp"
+                                hidden
+                            >
 
-                            <div class="profile-picture-info">
-                                <h3>Profile Picture</h3>
-
-                                <p>
-                                    Add a photo so other learners can recognize you.
-                                </p>
-
-                                <label for="profilePhoto" class="upload-photo-btn">
-                                    <i class="fa-solid fa-camera"></i>
-                                    Change Photo
-                                </label>
-
-                                <input
-                                    type="file"
-                                    id="profilePhoto"
-                                    accept="image/jpeg,image/png,image/webp"
-                                    hidden
-                                >
-
-                                <small>JPG, PNG or WEBP. Maximum size: 5MB.</small>
-                            </div>
-
+                            <small>JPG, PNG or WEBP. Maximum size: 5MB.</small>
                         </div>
 
-                        <div class="form-divider"></div>
-
-                        <!-- Personal Information -->
-                        <form id="dashboardProfileForm">
-
-                            <div class="form-grid">
-
-                                <div class="form-group">
-                                    <label for="fullName">Full Name</label>
-
-                                    <input
-                                        type="text"
-                                        id="fullName"
-                                        name="fullName"
-                                        placeholder="Enter your full name"
-                                        required
-                                    >
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="profession">Profession</label>
-
-                                    <input
-                                        type="text"
-                                        id="profession"
-                                        name="profession"
-                                        placeholder="e.g. Student, Web Developer"
-                                    >
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="location">Location</label>
-
-                                    <input
-                                        type="text"
-                                        id="location"
-                                        name="location"
-                                        placeholder="Enter your location"
-                                        required
-                                    >
-                                </div>
-
-                                <div class="form-group full-width">
-                                    <label for="bio">About Me</label>
-
-                                    <textarea
-                                        id="bio"
-                                        name="bio"
-                                        rows="4"
-                                        placeholder="Tell other learners a little about yourself..."
-                                        required
-                                    ></textarea>
-                                </div>
-
-                            </div>
-
-                            <button type="submit" class="save-profile-btn">
-                                <i class="fa-solid fa-floppy-disk"></i>
-                                Save Changes
-                            </button>
-
-                        </form>
-
                     </div>
 
-                </section>
+                    <div class="form-divider"></div>
 
-                <!-- Skills Management -->
-                <section class="dashboard-section" id="skillsSection">
+                    <form id="dashboardProfileForm">
 
-                    <div class="section-heading">
-                        <div>
-                            <h2>My Skills</h2>
-                            <p>Manage the skills you offer and want to learn.</p>
-                        </div>
+                        <div class="form-grid">
 
-                        <span class="section-tag">SKILL EXCHANGE</span>
-                    </div>
-
-                    <div class="skills-management-grid">
-
-                        <div class="skills-card">
-
-                            <div class="skills-card-heading">
-                                <div class="skills-icon offered-icon">
-                                    <i class="fa-solid fa-hand-holding-heart"></i>
-                                </div>
-
-                                <div>
-                                    <h3>Skills I Offer</h3>
-                                    <p>Knowledge I can share.</p>
-                                </div>
-                            </div>
-
-                            <div class="skills-list" id="skillsOfferedList">
-                                <p class="empty-skills">No skills added yet.</p>
-                            </div>
-
-                            <div class="skill-input-group">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
                                 <input
                                     type="text"
-                                    id="newSkillOffered"
-                                    placeholder="Add a skill you offer"
+                                    id="fullName"
+                                    name="fullName"
+                                    placeholder="Enter your full name"
+                                    required
                                 >
-
-                                <button type="button" id="addOfferedSkill" aria-label="Add offered skill">
-                                    <i class="fa-solid fa-plus"></i>
-                                </button>
                             </div>
 
-                        </div>
-
-                        <div class="skills-card">
-
-                            <div class="skills-card-heading">
-                                <div class="skills-icon wanted-icon">
-                                    <i class="fa-solid fa-bullseye"></i>
-                                </div>
-
-                                <div>
-                                    <h3>Skills I Want</h3>
-                                    <p>Knowledge I want to gain.</p>
-                                </div>
-                            </div>
-
-                            <div class="skills-list" id="skillsWantedList">
-                                <p class="empty-skills">No skills added yet.</p>
-                            </div>
-
-                            <div class="skill-input-group">
+                            <div class="form-group">
+                                <label for="profession">Profession</label>
                                 <input
                                     type="text"
-                                    id="newSkillWanted"
-                                    placeholder="Add a skill you want"
+                                    id="profession"
+                                    name="profession"
+                                    placeholder="e.g. Student, Web Developer"
                                 >
+                            </div>
 
-                                <button type="button" id="addWantedSkill" aria-label="Add wanted skill">
-                                    <i class="fa-solid fa-plus"></i>
-                                </button>
+                            <div class="form-group">
+                                <label for="location">Location</label>
+                                <input
+                                    type="text"
+                                    id="location"
+                                    name="location"
+                                    placeholder="Enter your location"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="bio">About Me</label>
+                                <textarea
+                                    id="bio"
+                                    name="bio"
+                                    rows="4"
+                                    placeholder="Tell other learners a little about yourself..."
+                                    required
+                                ></textarea>
                             </div>
 
                         </div>
 
-                    </div>
-
-                    <button type="button" class="save-skills-btn" id="saveSkillsBtn">
-                        <i class="fa-solid fa-floppy-disk"></i>
-                        Save Skills
-                    </button>
-
-                </section>
-
-                <!-- Learning Overview -->
-                <section class="dashboard-section">
-
-                    <div class="section-heading">
-                        <div>
-                            <h2>My Learning Journey</h2>
-                            <p>A quick overview of your SkillBridge activities.</p>
-                        </div>
-                    </div>
-
-                    <div class="overview-grid">
-
-                        <div class="overview-card">
-                            <div class="overview-icon">
-                                <i class="fa-solid fa-paper-plane"></i>
-                            </div>
-
-                            <div>
-                                <p>Exchange Requests</p>
-                                <h3 id="totalRequests">0</h3>
-                            </div>
-                        </div>
-
-                        <div class="overview-card">
-                            <div class="overview-icon">
-                                <i class="fa-solid fa-people-arrows-left-right"></i>
-                            </div>
-
-                            <div>
-                                <p>Active Exchanges</p>
-                                <h3 id="activeExchanges">0</h3>
-                            </div>
-                        </div>
-
-                        <div class="overview-card">
-                            <div class="overview-icon">
-                                <i class="fa-solid fa-users"></i>
-                            </div>
-
-                            <div>
-                                <p>Skill Matches</p>
-                                <h3 id="skillMatches">0</h3>
-                            </div>
-                        </div>
-
-                    </div>
-
-                </section>
-
-                <!-- Account Settings -->
-                <section class="dashboard-section" id="accountSettings">
-
-                    <div class="section-heading">
-                        <div>
-                            <h2>Account Settings</h2>
-                            <p>Manage your SkillBridge account.</p>
-                        </div>
-                    </div>
-
-                    <div class="account-settings-card">
-
-                        <div class="account-settings-info">
-                            <div class="settings-icon">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </div>
-
-                            <div>
-                                <h3>Delete Account</h3>
-
-                                <p>
-                                    Permanently delete your locally saved SkillBridge
-                                    profile and its information. This action cannot
-                                    be undone.
-                                </p>
-                            </div>
-                        </div>
-
-                        <button type="button" class="delete-account-btn" id="deleteAccountBtn">
-                            <i class="fa-solid fa-trash"></i>
-                            Delete Account
+                        <button type="submit" class="save-profile-btn">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Save Changes
                         </button>
 
+                    </form>
+
+                </div>
+
+            </section>
+
+            <!-- Skills Management -->
+            <section class="dashboard-section" id="skillsSection">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Skills</h2>
+                        <p>Manage the skills you offer and want to learn.</p>
                     </div>
 
-                </section>
+                    <span class="section-tag">SKILL EXCHANGE</span>
+                </div>
 
-                <!-- Footer -->
-                <footer class="dashboard-footer">
-                    <p>&copy; 2026 SkillBridge. Learn, Share, Grow.</p>
-                </footer>
+                <div class="skills-management-grid">
 
-            </div>
+                    <div class="skills-card">
 
-        </main>
+                        <div class="skills-card-heading">
+                            <div class="skills-icon offered-icon">
+                                <i class="fa-solid fa-hand-holding-heart"></i>
+                            </div>
+
+                            <div>
+                                <h3>Skills I Offer</h3>
+                                <p>Knowledge I can share.</p>
+                            </div>
+                        </div>
+
+                        <div class="skills-list" id="skillsOfferedList">
+                            <p class="empty-skills">No skills added yet.</p>
+                        </div>
+
+                        <div class="skill-input-group">
+                            <input
+                                type="text"
+                                id="newSkillOffered"
+                                placeholder="Add a skill you offer"
+                            >
+
+                            <button type="button" id="addOfferedSkill" aria-label="Add offered skill">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="skills-card">
+
+                        <div class="skills-card-heading">
+                            <div class="skills-icon wanted-icon">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+
+                            <div>
+                                <h3>Skills I Want</h3>
+                                <p>Knowledge I want to gain.</p>
+                            </div>
+                        </div>
+
+                        <div class="skills-list" id="skillsWantedList">
+                            <p class="empty-skills">No skills added yet.</p>
+                        </div>
+
+                        <div class="skill-input-group">
+                            <input
+                                type="text"
+                                id="newSkillWanted"
+                                placeholder="Add a skill you want"
+                            >
+
+                            <button type="button" id="addWantedSkill" aria-label="Add wanted skill">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button type="button" class="save-skills-btn" id="saveSkillsBtn">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Skills
+                </button>
+
+            </section>
+
+            
+
+<!-- Exchange Management -->
+<section class="dashboard-section" id="exchangeSection">
+
+    <div class="section-heading">
+        <div>
+            <h2>Exchange Management</h2>
+            <p>Manage your skill exchange partnerships.</p>
+        </div>
+
+        <span class="section-tag">YOUR CONNECTIONS</span>
+    </div>
+
+    <div class="exchange-tabs">
+
+        <button class="exchange-tab active" data-tab="incoming">
+            Incoming Requests
+            <span id="incomingRequestCount">0</span>
+        </button>
+
+        <button class="exchange-tab" data-tab="sent">
+            Sent Requests
+            <span id="sentRequestCount">0</span>
+        </button>
+
+        <button class="exchange-tab" data-tab="active">
+            Active Exchanges
+            <span id="activeRequestCount">0</span>
+        </button>
 
     </div>
 
-    <script src="js/dashboard.js"></script>
+    <div class="exchange-panel active" id="incomingPanel">
+        <div id="dashboardIncomingRequests"></div>
+
+        <p class="exchange-empty" id="emptyIncoming">
+            You haven't received any exchange requests yet.
+        </p>
+    </div>
+
+    <div class="exchange-panel" id="sentPanel">
+        <div id="dashboardSentRequests"></div>
+
+        <p class="exchange-empty" id="emptySent">
+            You haven't sent any exchange requests yet.
+        </p>
+    </div>
+
+    <div class="exchange-panel" id="activePanel">
+        <div id="dashboardActiveExchanges"></div>
+
+        <p class="exchange-empty" id="emptyActive">
+            You don't have any active exchanges yet.
+        </p>
+    </div>
+
+</section>
+
+            <!-- Learning Overview -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Learning Journey</h2>
+                        <p>A quick overview of your SkillBridge activities.</p>
+                    </div>
+                </div>
+
+                <div class="overview-grid">
+
+                    <div class="overview-card">
+                        <div class="overview-icon">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </div>
+
+                        <div>
+                            <p>Exchange Requests</p>
+                            <h3 id="totalRequests">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="overview-icon">
+                            <i class="fa-solid fa-people-arrows-left-right"></i>
+                        </div>
+
+                        <div>
+                            <p>Active Exchanges</p>
+                            <h3 id="activeExchanges">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="overview-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <div>
+                            <p>Skill Matches</p>
+                            <h3 id="skillMatches">0</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Account Settings -->
+            <section class="dashboard-section" id="accountSettings">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Account Settings</h2>
+                        <p>Manage your SkillBridge account.</p>
+                    </div>
+                </div>
+
+                <div class="account-settings-card">
+
+                    <div class="account-settings-info">
+                        <div class="settings-icon">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </div>
+
+                        <div>
+                            <h3>Delete Account</h3>
+
+                            <p>
+                                Permanently delete your locally saved SkillBridge
+                                profile and its information. This action cannot
+                                be undone.
+                            </p>
+                        </div>
+                    </div>
+
+                    <button type="button" class="delete-account-btn" id="deleteAccountBtn">
+                        <i class="fa-solid fa-trash"></i>
+                        Delete Account
+                    </button>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>&copy; 2026 SkillBridge. Learn, Share, Grow.</p>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/dashboard.js"></script>
 
 </body>
 </html>

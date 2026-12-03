@@ -2,8 +2,18 @@
 document.addEventListener("DOMContentLoaded", () => {
     const CURRENT_USER_KEY = "skillBridgeCurrentUser";
     const USERS_KEY = "skillBridgeUsers";
+    const REQUESTS_KEY = "skillBridgeRequests";
 
-    const currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+    function readStorage(key, fallback) {
+        try {
+            return JSON.parse(localStorage.getItem(key)) ?? fallback;
+        } catch (error) {
+            console.error(`Could not read ${key}:`, error);
+            return fallback;
+        }
+    }
+
+    const currentUser = readStorage(CURRENT_USER_KEY, null);
 
     if (!currentUser || !currentUser.id) {
         alert("Please log in to access your dashboard.");
@@ -12,8 +22,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const PROFILE_KEY = `skillBridgeProfile_${currentUser.id}`;
+    const users = readStorage(USERS_KEY, []);
 
-    const users = JSON.parse(localStorage.getItem(USERS_KEY)) || [];
     const accountExists = users.some(
         user => String(user.id) === String(currentUser.id)
     );
@@ -53,36 +63,44 @@ document.addEventListener("DOMContentLoaded", () => {
     const saveSkillsBtn = document.getElementById("saveSkillsBtn");
 
     const deleteAccountBtn = document.getElementById("deleteAccountBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
 
-const logoutBtn = document.getElementById("logoutBtn");
+    const totalRequests = document.getElementById("totalRequests");
+    const activeExchanges = document.getElementById("activeExchanges");
+    const skillMatches = document.getElementById("skillMatches");
+
+    const incomingContainer = document.getElementById("dashboardIncomingRequests");
+    const sentContainer = document.getElementById("dashboardSentRequests");
+    const activeContainer = document.getElementById("dashboardActiveExchanges");
+
+    const incomingCount = document.getElementById("incomingRequestCount");
+    const sentCount = document.getElementById("sentRequestCount");
+    const activeCount = document.getElementById("activeRequestCount");
+
+    const emptyIncoming = document.getElementById("emptyIncoming");
+    const emptySent = document.getElementById("emptySent");
+    const emptyActive = document.getElementById("emptyActive");
+
     let profile = getProfile();
     let skillsOffered = [...(profile.skillsOffered || [])];
     let skillsWanted = [...(profile.skillsWanted || [])];
     let selectedPhoto = profile.profilePhoto || "";
 
+    // Profile management
     function getProfile() {
-        try {
-            const savedProfile = localStorage.getItem(PROFILE_KEY);
+        const savedProfile = readStorage(PROFILE_KEY, null);
 
-            if (savedProfile) {
-                return JSON.parse(savedProfile);
-            }
-
-            return {
-                fullName: currentUser.fullName || "",
-                email: currentUser.email || "",
-                profession: "",
-                location: "",
-                bio: "",
-                skillsOffered: [],
-                skillsWanted: [],
-                profilePhoto: "",
-                createdAt: new Date().toISOString()
-            };
-        } catch (error) {
-            console.error("Could not read profile:", error);
-            return {};
-        }
+        return savedProfile || {
+            fullName: currentUser.fullName || "",
+            email: currentUser.email || "",
+            profession: "",
+            location: "",
+            bio: "",
+            skillsOffered: [],
+            skillsWanted: [],
+            profilePhoto: "",
+            createdAt: new Date().toISOString()
+        };
     }
 
     function saveProfile() {
@@ -91,10 +109,7 @@ const logoutBtn = document.getElementById("logoutBtn");
 
             localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
 
-            // Keep the account name synchronized with the profile.
-            const savedUsers = JSON.parse(
-                localStorage.getItem(USERS_KEY)
-            ) || [];
+            const savedUsers = readStorage(USERS_KEY, []);
 
             const updatedUsers = savedUsers.map(user => {
                 if (String(user.id) === String(currentUser.id)) {
@@ -138,13 +153,7 @@ const logoutBtn = document.getElementById("logoutBtn");
         if (sidebarName) sidebarName.textContent = name;
         if (welcomeName) welcomeName.textContent = name;
 
-        const avatars = [
-            sidebarAvatar,
-            headerAvatar,
-            profilePhotoPreview
-        ];
-
-        avatars.forEach(avatar => {
+        [sidebarAvatar, headerAvatar, profilePhotoPreview].forEach(avatar => {
             if (!avatar) return;
 
             if (photo) {
@@ -250,6 +259,7 @@ const logoutBtn = document.getElementById("logoutBtn");
         });
     }
 
+    // Skills management
     function renderSkills() {
         renderSkillList(offeredList, skillsOffered);
         renderSkillList(wantedList, skillsWanted);
@@ -270,7 +280,7 @@ const logoutBtn = document.getElementById("logoutBtn");
 
         skills.forEach((skill, index) => {
             const skillItem = document.createElement("div");
-            skillItem.className = "skill-item";
+            skillItem.className = "skill-tag";
 
             const skillName = document.createElement("span");
             skillName.textContent = skill;
@@ -355,6 +365,277 @@ const logoutBtn = document.getElementById("logoutBtn");
         });
     }
 
+    // Exchange request management
+    function getRequests() {
+        const requests = readStorage(REQUESTS_KEY, []);
+        return Array.isArray(requests) ? requests : [];
+    }
+
+    function saveRequests(requests) {
+        try {
+            localStorage.setItem(REQUESTS_KEY, JSON.stringify(requests));
+            return true;
+        } catch (error) {
+            console.error("Could not save exchange requests:", error);
+            alert("Unable to update the exchange request.");
+            return false;
+        }
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+    function formatSkills(skills) {
+        if (!Array.isArray(skills) || skills.length === 0) {
+            return "Not specified";
+        }
+
+        return skills.map(escapeHTML).join(", ");
+    }
+
+    
+function createRequestCard(request, type) {
+    const isIncoming = type === "incoming";
+    const isActive = type === "active";
+    const isSender = String(request.senderId) === String(currentUser.id);
+
+    let personName;
+    let firstSkills;
+    let secondSkills;
+    let firstLabel;
+    let secondLabel;
+
+    if (isActive) {
+        personName = isSender ? request.recipientName : request.senderName;
+        firstSkills = isSender ? request.senderOffers : request.recipientOffers;
+        secondSkills = isSender ? request.senderWants : request.recipientWants;
+        firstLabel = "You offer";
+        secondLabel = "You want to learn";
+    } else if (isIncoming) {
+        personName = request.senderName;
+        firstSkills = request.senderOffers;
+        secondSkills = request.senderWants;
+        firstLabel = "They offer";
+        secondLabel = "They want";
+    } else {
+        personName = request.recipientName;
+        firstSkills = request.senderOffers;
+        secondSkills = request.recipientWants;
+        firstLabel = "You offer";
+        secondLabel = "They offer";
+    }
+
+    const firstLetter = escapeHTML(
+        (personName || "S").charAt(0).toUpperCase()
+    );
+
+    let actions = "";
+
+    if (isIncoming && request.status === "pending") {
+        actions = `
+            <div class="exchange-actions">
+                <button class="exchange-accept" data-action="accept" data-id="${escapeHTML(request.id)}">Accept Request</button>
+                <button class="exchange-reject" data-action="reject" data-id="${escapeHTML(request.id)}">Decline</button>
+            </div>
+        `;
+    } else if (!isIncoming && !isActive && request.status === "pending") {
+        actions = `
+            <div class="exchange-actions">
+                <button class="exchange-cancel" data-action="cancel" data-id="${escapeHTML(request.id)}">Cancel Request</button>
+            </div>
+        `;
+    } else if (isActive) {
+        actions = `
+            <div class="exchange-actions">
+                <a class="exchange-chat-btn" href="chat.html?requestId=${encodeURIComponent(request.id)}">
+                    <i class="fa-solid fa-message"></i>
+                    Open Chat
+                </a>
+            </div>
+        `;
+    }
+
+    return `
+        <article class="exchange-card">
+            <div class="exchange-card-header">
+                <div class="exchange-avatar">${firstLetter}</div>
+                <div class="exchange-person">
+                    <h3>${escapeHTML(personName || "Skill Partner")}</h3>
+                    <p>${isActive ? "Your active skill exchange partner" : isIncoming ? "Sent you an exchange request" : "Skill exchange request"}</p>
+                </div>
+            </div>
+
+            <div class="exchange-skills">
+                <div class="exchange-skill">
+                    <span>${firstLabel}</span>
+                    <p>${formatSkills(firstSkills)}</p>
+                </div>
+                <div class="exchange-skill">
+                    <span>${secondLabel}</span>
+                    <p>${formatSkills(secondSkills)}</p>
+                </div>
+            </div>
+
+            <span class="exchange-card-status">${escapeHTML(request.status)}</span>
+            ${actions}
+        </article>
+    `;
+}
+
+    function renderRequestList(container, requests, type, emptyMessage) {
+        if (!container) return;
+
+        container.innerHTML = "";
+
+        if (requests.length === 0) {
+            if (emptyMessage) emptyMessage.style.display = "block";
+            return;
+        }
+
+        if (emptyMessage) emptyMessage.style.display = "none";
+
+        const list = document.createElement("div");
+        list.className = "exchange-list";
+
+        list.innerHTML = requests.map(request =>
+            createRequestCard(request, type)
+        ).join("");
+
+        container.appendChild(list);
+    }
+
+    function renderExchangeRequests() {
+        const requests = getRequests();
+        const userId = String(currentUser.id);
+
+        const incoming = requests.filter(request =>
+            String(request.recipientId) === userId &&
+            request.status === "pending"
+        );
+
+        const sent = requests.filter(request =>
+            String(request.senderId) === userId &&
+            request.status === "pending"
+        );
+
+        const active = requests.filter(request =>
+            request.status === "accepted" &&
+            (
+                String(request.senderId) === userId ||
+                String(request.recipientId) === userId
+            )
+        );
+
+        if (incomingCount) incomingCount.textContent = incoming.length;
+        if (sentCount) sentCount.textContent = sent.length;
+        if (activeCount) activeCount.textContent = active.length;
+
+        renderRequestList(
+            incomingContainer,
+            incoming,
+            "incoming",
+            emptyIncoming
+        );
+
+        renderRequestList(
+            sentContainer,
+            sent,
+            "sent",
+            emptySent
+        );
+
+        renderRequestList(
+            activeContainer,
+            active,
+            "active",
+            emptyActive
+        );
+
+        const allRelated = requests.filter(request =>
+    (
+        String(request.senderId) === userId ||
+        String(request.recipientId) === userId
+    ) &&
+    ["pending", "accepted"].includes(request.status)
+);
+
+if (totalRequests) {
+    totalRequests.textContent = allRelated.length;
+}
+        if (activeExchanges) activeExchanges.textContent = active.length;
+        if (skillMatches) skillMatches.textContent = "0";
+    }
+
+    // Switch between exchange tabs
+    const exchangeTabs = document.querySelectorAll(".exchange-tab");
+    const exchangePanels = document.querySelectorAll(".exchange-panel");
+
+    exchangeTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+            const selectedTab = tab.dataset.tab;
+
+            exchangeTabs.forEach(item => item.classList.remove("active"));
+            exchangePanels.forEach(panel => panel.classList.remove("active"));
+
+            tab.classList.add("active");
+
+            const selectedPanel = document.getElementById(
+                `${selectedTab}Panel`
+            );
+
+            if (selectedPanel) {
+                selectedPanel.classList.add("active");
+            }
+        });
+    });
+
+    // Handle accepting, declining and cancelling requests
+    [incomingContainer, sentContainer, activeContainer].forEach(container => {
+        if (!container) return;
+
+        container.addEventListener("click", event => {
+            const button = event.target.closest("button[data-action]");
+
+            if (!button) return;
+
+            const action = button.dataset.action;
+            const requestId = button.dataset.id;
+
+            const requests = getRequests();
+
+            const request = requests.find(item =>
+                String(item.id) === String(requestId)
+            );
+
+            if (!request) {
+                alert("This request could not be found.");
+                return;
+            }
+
+            if (action === "accept") {
+                request.status = "accepted";
+            } else if (action === "reject") {
+                request.status = "rejected";
+            } else if (action === "cancel") {
+                request.status = "cancelled";
+            } else {
+                return;
+            }
+
+            if (saveRequests(requests)) {
+                renderExchangeRequests();
+            }
+        });
+    });
+
+    // Account deletion
     if (deleteAccountBtn) {
         deleteAccountBtn.addEventListener("click", () => {
             const confirmed = confirm(
@@ -363,9 +644,7 @@ const logoutBtn = document.getElementById("logoutBtn");
 
             if (!confirmed) return;
 
-            const savedUsers = JSON.parse(
-                localStorage.getItem(USERS_KEY)
-            ) || [];
+            const savedUsers = readStorage(USERS_KEY, []);
 
             const updatedUsers = savedUsers.filter(
                 user => String(user.id) !== String(currentUser.id)
@@ -377,11 +656,11 @@ const logoutBtn = document.getElementById("logoutBtn");
             localStorage.removeItem(CURRENT_USER_KEY);
 
             alert("Your account has been deleted.");
-
             window.location.href = "index.html";
         });
     }
 
+    // Mobile sidebar
     if (sidebarToggle && sidebar) {
         sidebarToggle.addEventListener("click", () => {
             sidebar.classList.toggle("active");
@@ -396,27 +675,20 @@ const logoutBtn = document.getElementById("logoutBtn");
         });
     }
 
-    const totalRequests = document.getElementById("totalRequests");
-    const activeExchanges = document.getElementById("activeExchanges");
-    const skillMatches = document.getElementById("skillMatches");
+    // Log out
+    if (logoutBtn) {
+        logoutBtn.addEventListener("click", event => {
+            event.preventDefault();
 
-    if (totalRequests) totalRequests.textContent = "0";
-    if (activeExchanges) activeExchanges.textContent = "0";
-    if (skillMatches) skillMatches.textContent = "0";
+            const confirmed = confirm("Are you sure you want to log out?");
 
-// Log out the current user
-if (logoutBtn) {
-    logoutBtn.addEventListener("click", (event) => {
-        event.preventDefault();
+            if (!confirmed) return;
 
-        const confirmed = confirm("Are you sure you want to log out?");
+            localStorage.removeItem(CURRENT_USER_KEY);
+            window.location.href = "index.html";
+        });
+    }
 
-        if (!confirmed) return;
-
-        localStorage.removeItem("skillBridgeCurrentUser");
-
-        window.location.href = "index.html";
-    });
-}
     loadProfile();
+    renderExchangeRequests();
 });

@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your SkillBridge skill exchange requests.">
+    <title>Exchange Requests | SkillBridge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/requests.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container nav-container">
+        <a href="index.html" class="logo">SkillBridge</a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore Skills</a>
+            <a href="matches.html">Find Matches</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="requests.html" class="active">Requests</a>
+        </nav>
+    </div>
+</header>
+
+<main class="requests-page">
+
+    <section class="requests-hero">
+        <div class="container">
+            <span class="section-tag">YOUR LEARNING JOURNEY</span>
+            <h1>Exchange Requests</h1>
+            <p>Connect with people, exchange knowledge and grow together.</p>
+        </div>
+    </section>
+
+    <section class="container requests-content">
+
+        <div class="request-summary">
+            <div class="summary-card">
+                <span class="summary-icon"><i class="fa-solid fa-inbox"></i></span>
+                <div>
+                    <h3 id="incomingCount">0</h3>
+                    <p>Incoming Requests</p>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-icon"><i class="fa-solid fa-paper-plane"></i></span>
+                <div>
+                    <h3 id="sentCount">0</h3>
+                    <p>Sent Requests</p>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-icon"><i class="fa-solid fa-handshake"></i></span>
+                <div>
+                    <h3 id="activeCount">0</h3>
+                    <p>Active Exchanges</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="request-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Incoming Requests</h2>
+                    <p>People interested in exchanging skills with you.</p>
+                </div>
+            </div>
+
+            <div id="incomingRequests" class="requests-grid"></div>
+
+            <div id="emptyIncoming" class="empty-state">
+                <i class="fa-regular fa-envelope-open"></i>
+                <h3>No incoming requests yet</h3>
+                <p>When someone wants to exchange skills with you, their request will appear here.</p>
+            </div>
+        </section>
+
+        <section class="request-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Sent Requests</h2>
+                    <p>Keep track of the exchange requests you've sent.</p>
+                </div>
+            </div>
+
+            <div id="sentRequests" class="requests-grid"></div>
+
+            <div id="emptySent" class="empty-state">
+                <i class="fa-regular fa-paper-plane"></i>
+                <h3>No sent requests yet</h3>
+                <p>Explore skill partners and send your first exchange request.</p>
+                <a href="matches.html" class="explore-btn">Find Skill Partners</a>
+            </div>
+        </section>
+
+        <section class="request-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Active Exchanges</h2>
+                    <p>Your accepted skill exchange partnerships.</p>
+                </div>
+            </div>
+
+            <div id="activeExchanges" class="requests-grid"></div>
+
+            <div id="emptyActive" class="empty-state">
+                <i class="fa-solid fa-people-arrows-left-right"></i>
+                <h3>No active exchanges yet</h3>
+                <p>Accepted exchange requests will appear here.</p>
+            </div>
+        </section>
+
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; 2026 SkillBridge. Learn Together. Grow Together.</p>
+    </div>
+</footer>
+
+<script src="js/requests.js"></script>
+
+</body>
+</html>
