@@ -1,0 +1,401 @@
+
+/* Learning Sessions */
+
+#sessionsSection {
+    color: #392722;
+}
+
+.session-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.session-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid #F4E6DC;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(57, 39, 34, 0.05);
+}
+
+.session-stat-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 16px;
+    background: #FCE9E9;
+    color: #DC737F;
+    font-size: 22px;
+}
+
+.session-stat-icon.completed {
+    background: #F4E6DC;
+    color: #A73D47;
+}
+
+.session-stat-card p {
+    margin: 0 0 6px;
+    color: #806C64;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.session-stat-card h3 {
+    margin: 0;
+    color: #392722;
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+}
+
+.schedule-session-card {
+    padding: 30px;
+    margin-bottom: 35px;
+    background: #FFFFFF;
+    border: 1px solid #F4E6DC;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(57, 39, 34, 0.05);
+}
+
+.schedule-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.schedule-card-heading h3,
+.sessions-list-heading h3 {
+    margin: 0 0 7px;
+    color: #392722;
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+}
+
+.schedule-card-heading p,
+.sessions-list-heading p {
+    margin: 0;
+    color: #806C64;
+    font-size: 14px;
+}
+
+.schedule-card-heading > i {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: #FCE9E9;
+    color: #DC737F;
+    font-size: 21px;
+}
+
+#scheduleSessionForm .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#scheduleSessionForm .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+#scheduleSessionForm .form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+#scheduleSessionForm label {
+    color: #392722;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#scheduleSessionForm input,
+#scheduleSessionForm select,
+#scheduleSessionForm textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #E9DAD0;
+    border-radius: 10px;
+    outline: none;
+    background: #FFF9F5;
+    color: #392722;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#scheduleSessionForm textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#scheduleSessionForm input:focus,
+#scheduleSessionForm select:focus,
+#scheduleSessionForm textarea:focus {
+    border-color: #DC737F;
+    box-shadow: 0 0 0 3px rgba(220, 115, 127, 0.12);
+}
+
+.schedule-session-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 10px;
+    background: #A73D47;
+    color: #FFFFFF;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.schedule-session-btn:hover {
+    background: #8F303A;
+    transform: translateY(-2px);
+}
+
+.sessions-list-section {
+    margin-top: 35px;
+}
+
+.sessions-list-heading {
+    margin-bottom: 20px;
+}
+
+#learningSessionsList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.sessions-empty-state {
+    grid-column: 1 / -1;
+    padding: 45px 20px;
+    text-align: center;
+    background: #FFFFFF;
+    border: 1px dashed #E9C9C2;
+    border-radius: 18px;
+}
+
+.sessions-empty-state > i {
+    margin-bottom: 15px;
+    color: #DC737F;
+    font-size: 36px;
+}
+
+.sessions-empty-state h3 {
+    margin: 0 0 8px;
+    color: #392722;
+    font-family: "Playfair Display", serif;
+    font-size: 21px;
+}
+
+.sessions-empty-state p {
+    margin: 0;
+    color: #806C64;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.learning-session-card {
+    padding: 23px;
+    background: #FFFFFF;
+    border: 1px solid #F0DED4;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(57, 39, 34, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.learning-session-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(57, 39, 34, 0.09);
+}
+
+.learning-session-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.learning-session-header > div {
+    min-width: 0;
+}
+
+.learning-session-header > i {
+    color: #DC737F;
+    font-size: 23px;
+}
+
+.learning-session-header h3 {
+    margin: 10px 0 6px;
+    color: #392722;
+    font-family: "Playfair Display", serif;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.learning-session-header p {
+    margin: 0;
+    color: #806C64;
+    font-size: 13px;
+}
+
+.session-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 30px;
+    background: #FCE9E9;
+    color: #A73D47;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.session-status.completed {
+    background: #E7F3E9;
+    color: #367348;
+}
+
+.session-status.cancelled {
+    background: #F0ECE9;
+    color: #806C64;
+}
+
+.learning-session-details {
+    display: grid;
+    gap: 13px;
+    padding: 17px 0;
+    border-top: 1px solid #F4E6DC;
+    border-bottom: 1px solid #F4E6DC;
+}
+
+.learning-session-details p {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin: 0;
+    color: #66534B;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.learning-session-details i {
+    width: 16px;
+    margin-top: 2px;
+    color: #DC737F;
+}
+
+.learning-session-notes {
+    padding: 15px 0 0;
+}
+
+.learning-session-notes strong {
+    color: #392722;
+    font-size: 12px;
+}
+
+.learning-session-notes p {
+    margin: 7px 0 0;
+    color: #806C64;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.session-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.session-actions button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #A73D47;
+    color: #FFFFFF;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.session-actions button:hover {
+    background: #8F303A;
+}
+
+.session-actions button:last-child {
+    border: 1px solid #E9DAD0;
+    background: #FFF6ED;
+    color: #806C64;
+}
+
+.session-actions button:last-child:hover {
+    background: #F4E6DC;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    #learningSessionsList {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .session-overview-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .schedule-session-card {
+        padding: 20px;
+    }
+
+    #scheduleSessionForm .form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    #scheduleSessionForm .form-group.full-width {
+        grid-column: auto;
+    }
+
+    .schedule-card-heading h3,
+    .sessions-list-heading h3 {
+        font-size: 20px;
+    }
+
+    .schedule-session-btn {
+        width: 100%;
+    }
+
+    .learning-session-card {
+        padding: 18px;
+    }
+
+    .session-actions button {
+        flex: 1;
+    }
+}
