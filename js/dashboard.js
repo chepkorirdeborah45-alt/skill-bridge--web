@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
     const CURRENT_USER_KEY = "skillBridgeCurrentUser";
     const USERS_KEY = "skillBridgeUsers";
@@ -23,6 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const PROFILE_KEY = `skillBridgeProfile_${currentUser.id}`;
+    const EXCHANGE_SETTINGS_KEY = `skillBridgeExchangeSettings_${currentUser.id}`;
     const users = readStorage(USERS_KEY, []);
 
     const accountExists = users.some(
@@ -34,6 +34,42 @@ document.addEventListener("DOMContentLoaded", () => {
         alert("Your account could not be found. Please log in again.");
         window.location.href = "login.html";
         return;
+    }
+
+    function getExchangeSettings() {
+        const settings = readStorage(EXCHANGE_SETTINGS_KEY, {});
+
+        return {
+            completed: Array.isArray(settings.completed) ? settings.completed : [],
+            removed: Array.isArray(settings.removed) ? settings.removed : []
+        };
+    }
+
+    function saveExchangeSettings(settings) {
+        try {
+            localStorage.setItem(
+                EXCHANGE_SETTINGS_KEY,
+                JSON.stringify(settings)
+            );
+
+            return true;
+        } catch (error) {
+            console.error("Could not save exchange settings:", error);
+            alert("Unable to update your exchange.");
+            return false;
+        }
+    }
+
+    function isExchangeCompleted(requestId) {
+        return getExchangeSettings().completed.some(
+            id => String(id) === String(requestId)
+        );
+    }
+
+    function isExchangeRemoved(requestId) {
+        return getExchangeSettings().removed.some(
+            id => String(id) === String(requestId)
+        );
     }
 
     const sidebar = document.getElementById("sidebar");
@@ -422,7 +458,6 @@ document.addEventListener("DOMContentLoaded", () => {
         })[character]);
     }
 
-    // Create a notification for another member
     function createNotification(recipientId, notification) {
         try {
             const notificationKey = `skillBridgeNotifications_${recipientId}`;
@@ -462,6 +497,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function createRequestCard(request, type) {
         const isIncoming = type === "incoming";
         const isActive = type === "active";
+        const isCompleted = type === "completed";
         const isSender = String(request.senderId) === String(currentUser.id);
 
         let personName;
@@ -470,7 +506,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let firstLabel;
         let secondLabel;
 
-        if (isActive) {
+        if (isActive || isCompleted) {
             personName = isSender ? request.recipientName : request.senderName;
             firstSkills = isSender ? request.senderOffers : request.recipientOffers;
             secondSkills = isSender ? request.senderWants : request.recipientWants;
@@ -503,7 +539,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <button class="exchange-reject" data-action="reject" data-id="${escapeHTML(request.id)}">Decline</button>
                 </div>
             `;
-        } else if (!isIncoming && !isActive && request.status === "pending") {
+        } else if (!isIncoming && !isActive && !isCompleted && request.status === "pending") {
             actions = `
                 <div class="exchange-actions">
                     <button class="exchange-cancel" data-action="cancel" data-id="${escapeHTML(request.id)}">Cancel Request</button>
@@ -516,6 +552,34 @@ document.addEventListener("DOMContentLoaded", () => {
                         <i class="fa-solid fa-message"></i>
                         Open Chat
                     </a>
+
+                    <details class="exchange-menu">
+                        <summary aria-label="Exchange options">More</summary>
+
+                        <div class="exchange-menu-options">
+                            <button type="button" data-action="complete-exchange" data-id="${escapeHTML(request.id)}">
+                                Mark as Completed
+                            </button>
+
+                            <button type="button" class="danger-action" data-action="remove-exchange" data-id="${escapeHTML(request.id)}">
+                                Remove Exchange
+                            </button>
+                        </div>
+                    </details>
+                </div>
+            `;
+        } else if (isCompleted) {
+            actions = `
+                <div class="exchange-actions">
+                    <details class="exchange-menu">
+                        <summary aria-label="Exchange options">More</summary>
+
+                        <div class="exchange-menu-options">
+                            <button type="button" class="danger-action" data-action="remove-exchange" data-id="${escapeHTML(request.id)}">
+                                Remove from Dashboard
+                            </button>
+                        </div>
+                    </details>
                 </div>
             `;
         }
@@ -524,9 +588,18 @@ document.addEventListener("DOMContentLoaded", () => {
             <article class="exchange-card">
                 <div class="exchange-card-header">
                     <div class="exchange-avatar">${firstLetter}</div>
+
                     <div class="exchange-person">
                         <h3>${escapeHTML(personName || "Skill Partner")}</h3>
-                        <p>${isActive ? "Your active skill exchange partner" : isIncoming ? "Sent you an exchange request" : "Skill exchange request"}</p>
+                        <p>
+                            ${isActive
+                                ? "Your active skill exchange partner"
+                                : isCompleted
+                                    ? "Completed skill exchange"
+                                    : isIncoming
+                                        ? "Sent you an exchange request"
+                                        : "Skill exchange request"}
+                        </p>
                     </div>
                 </div>
 
@@ -535,13 +608,17 @@ document.addEventListener("DOMContentLoaded", () => {
                         <span>${firstLabel}</span>
                         <p>${formatSkills(firstSkills)}</p>
                     </div>
+
                     <div class="exchange-skill">
                         <span>${secondLabel}</span>
                         <p>${formatSkills(secondSkills)}</p>
                     </div>
                 </div>
 
-                <span class="exchange-card-status">${escapeHTML(request.status)}</span>
+                <span class="exchange-card-status">
+                    ${isCompleted ? "Completed" : escapeHTML(request.status)}
+                </span>
+
                 ${actions}
             </article>
         `;
@@ -638,24 +715,38 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderExchangeRequests() {
         const requests = getRequests();
         const userId = String(currentUser.id);
+        const settings = getExchangeSettings();
+
+        const isRelated = request =>
+            String(request.senderId) === userId ||
+            String(request.recipientId) === userId;
+
+        const isRemoved = request =>
+            settings.removed.some(id => String(id) === String(request.id));
+
+        const isCompleted = request =>
+            settings.completed.some(id => String(id) === String(request.id));
 
         const incoming = requests.filter(request =>
             String(request.recipientId) === userId &&
-            request.status === "pending"
+            request.status === "pending" &&
+            !isRemoved(request)
         );
 
         const sent = requests.filter(request =>
             String(request.senderId) === userId &&
-            request.status === "pending"
+            request.status === "pending" &&
+            !isRemoved(request)
         );
 
-        const active = requests.filter(request =>
+        const accepted = requests.filter(request =>
             request.status === "accepted" &&
-            (
-                String(request.senderId) === userId ||
-                String(request.recipientId) === userId
-            )
+            isRelated(request) &&
+            !isRemoved(request)
         );
+
+        const active = accepted.filter(request => !isCompleted(request));
+        const completed = accepted.filter(request => isCompleted(request));
 
         if (incomingCount) incomingCount.textContent = incoming.length;
         if (sentCount) sentCount.textContent = sent.length;
@@ -665,11 +756,29 @@ document.addEventListener("DOMContentLoaded", () => {
         renderRequestList(sentContainer, sent, "sent", emptySent);
         renderRequestList(activeContainer, active, "active", emptyActive);
 
+        if (activeContainer && completed.length > 0) {
+            const completedSection = document.createElement("section");
+            completedSection.className = "completed-exchanges-section";
+
+            completedSection.innerHTML = `
+                <div class="completed-exchanges-heading">
+                    <h3>Completed Exchanges</h3>
+                    <span>${completed.length}</span>
+                </div>
+
+                <div class="exchange-list">
+                    ${completed.map(request =>
+                        createRequestCard(request, "completed")
+                    ).join("")}
+                </div>
+            `;
+
+            activeContainer.appendChild(completedSection);
+        }
+
         const allRelated = requests.filter(request =>
-            (
-                String(request.senderId) === userId ||
-                String(request.recipientId) === userId
-            ) &&
+            isRelated(request) &&
+            !isRemoved(request) &&
             ["pending", "accepted"].includes(request.status)
         );
 
@@ -721,6 +830,58 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!request) {
                 alert("This request could not be found.");
+                return;
+            }
+
+            if (action === "complete-exchange") {
+                if (
+                    request.status !== "accepted" ||
+                    isExchangeCompleted(request.id) ||
+                    isExchangeRemoved(request.id)
+                ) {
+                    return;
+                }
+
+                const confirmed = confirm(
+                    "Have you completed this skill exchange? It will move to Completed Exchanges on your dashboard."
+                );
+
+                if (!confirmed) return;
+
+                const settings = getExchangeSettings();
+
+                settings.completed.push(request.id);
+
+                if (saveExchangeSettings(settings)) {
+                    renderExchangeRequests();
+                }
+
+                return;
+            }
+
+            if (action === "remove-exchange") {
+                const completed = isExchangeCompleted(request.id);
+
+                const confirmed = confirm(
+                    completed
+                        ? "Remove this completed exchange from your dashboard? The exchange record will remain saved, and the other participant will not be affected."
+                        : "Remove this unfinished exchange from your dashboard? The exchange record will remain saved, and the other participant will not be affected."
+                );
+
+                if (!confirmed) return;
+
+                const settings = getExchangeSettings();
+
+                if (!settings.removed.some(id =>
+                    String(id) === String(request.id)
+                )) {
+                    settings.removed.push(request.id);
+                }
+
+                if (saveExchangeSettings(settings)) {
+                    renderExchangeRequests();
+                }
+
                 return;
             }
 
@@ -805,7 +966,9 @@ document.addEventListener("DOMContentLoaded", () => {
             (
                 String(request.senderId) === String(currentUser.id) ||
                 String(request.recipientId) === String(currentUser.id)
-            )
+            ) &&
+            !isExchangeCompleted(request.id) &&
+            !isExchangeRemoved(request.id)
         );
 
         sessionExchange.innerHTML =
@@ -1014,11 +1177,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 (
                     String(item.senderId) === String(currentUser.id) ||
                     String(item.recipientId) === String(currentUser.id)
-                )
+                ) &&
+                !isExchangeCompleted(item.id) &&
+                !isExchangeRemoved(item.id)
             );
 
             if (!request) {
-                alert("Please select a valid accepted exchange partner.");
+                alert("Please select a valid active exchange partner.");
                 return;
             }
 

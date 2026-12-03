@@ -694,3 +694,67 @@ body {
     border: 2px solid #FFFFFF;
     border-radius: 50%;
 }
+
+.skillbridge-context-menu {
+    position: fixed;
+    z-index: 99999;
+    min-width: 175px;
+    padding: 7px;
+    background: #FFFFFF;
+    border: 1px solid #E1ACA0;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(57, 39, 34, 0.18);
+}
+
+.skillbridge-context-menu button {
+    display: block;
+    width: 100%;
+    padding: 11px 13px;
+    border: none;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #392722;
+    text-align: left;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.skillbridge-context-menu button:hover {
+    background: #FFF0F0;
+    color: #A73D47;
+}
+
+.skillbridge-context-menu button.danger-action {
+    color: #A73D47;
+}
+
+.skillbridge-context-menu button.danger-action:hover {
+    background: #FCE4E4;
+}
+
+.message-reply-preview {
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    border-left: 3px solid #DC737F;
+    background: rgba(255, 246, 237, 0.8);
+    border-radius: 5px;
+}
+
+.message-reply-preview small,
+.edited-label,
+.forwarded-label {
+    color: #806C64;
+    font-size: 11px;
+}
+
+.message-reply-preview p {
+    margin: 4px 0 0;
+    font-size: 12px;
+}
+
+.forwarded-label,
+.edited-label {
+    display: block;
+    margin-bottom: 5px;
+}

@@ -1101,3 +1101,80 @@
     background: #DC737F;
     transform: translateY(-2px);
 }
+.exchange-menu {
+    position: relative;
+    display: inline-block;
+}
+
+.exchange-menu summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 13px;
+    border: 1px solid #E1ACA0;
+    border-radius: 8px;
+    color: #392722;
+    font-size: 13px;
+}
+
+.exchange-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.exchange-menu-options {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 20;
+    min-width: 190px;
+    padding: 6px;
+    background: #FFFFFF;
+    border: 1px solid #F4E6DC;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(57, 39, 34, 0.12);
+}
+
+.exchange-menu-options button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #392722;
+    text-align: left;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.exchange-menu-options button:hover {
+    background: #FFF6ED;
+}
+
+.exchange-menu-options .danger-action {
+    color: #A73D47;
+}
+
+.completed-exchanges-section {
+    margin-top: 30px;
+}
+
+.completed-exchanges-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.completed-exchanges-heading h3 {
+    margin: 0;
+    color: #392722;
+}
+
+.completed-exchanges-heading span {
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: #F4E6DC;
+    color: #806C64;
+    font-size: 12px;
+}
