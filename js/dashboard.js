@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const CURRENT_USER_KEY = "skillBridgeCurrentUser";
     const USERS_KEY = "skillBridgeUsers";
     const REQUESTS_KEY = "skillBridgeRequests";
+    const SESSIONS_KEY = "skillBridgeSessions";
 
     function readStorage(key, fallback) {
         try {
@@ -69,6 +70,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const activeExchanges = document.getElementById("activeExchanges");
     const skillMatches = document.getElementById("skillMatches");
 
+    const totalSkillsOffered = document.getElementById("totalSkillsOffered");
+    const totalSkillsWanted = document.getElementById("totalSkillsWanted");
+    const overviewCompletedSessions = document.getElementById("overviewCompletedSessions");
+
     const incomingContainer = document.getElementById("dashboardIncomingRequests");
     const sentContainer = document.getElementById("dashboardSentRequests");
     const activeContainer = document.getElementById("dashboardActiveExchanges");
@@ -81,10 +86,33 @@ document.addEventListener("DOMContentLoaded", () => {
     const emptySent = document.getElementById("emptySent");
     const emptyActive = document.getElementById("emptyActive");
 
+    const scheduleSessionForm = document.getElementById("scheduleSessionForm");
+    const sessionExchange = document.getElementById("sessionExchange");
+    const sessionTopic = document.getElementById("sessionTopic");
+    const sessionDate = document.getElementById("sessionDate");
+    const sessionTime = document.getElementById("sessionTime");
+    const sessionMode = document.getElementById("sessionMode");
+    const sessionLocation = document.getElementById("sessionLocation");
+    const sessionNotes = document.getElementById("sessionNotes");
+
+    const learningSessionsList = document.getElementById("learningSessionsList");
+    const emptySessions = document.getElementById("emptySessions");
+    const upcomingSessionCount = document.getElementById("upcomingSessionCount");
+    const completedSessionCount = document.getElementById("completedSessionCount");
+
+    const scheduleSessionButton = scheduleSessionForm
+        ? scheduleSessionForm.querySelector('button[type="submit"]')
+        : null;
+
+    const defaultSessionButtonText = scheduleSessionButton
+        ? scheduleSessionButton.textContent.trim()
+        : "Schedule Session";
+
     let profile = getProfile();
     let skillsOffered = [...(profile.skillsOffered || [])];
     let skillsWanted = [...(profile.skillsWanted || [])];
     let selectedPhoto = profile.profilePhoto || "";
+    let editingSessionId = null;
 
     // Profile management
     function getProfile() {
@@ -254,6 +282,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (saveProfile()) {
                 updateProfileDisplay();
+                updateLearningOverview();
                 alert("Your profile has been updated successfully.");
             }
         });
@@ -360,6 +389,7 @@ document.addEventListener("DOMContentLoaded", () => {
             profile.skillsWanted = [...skillsWanted];
 
             if (saveProfile()) {
+                updateLearningOverview();
                 alert("Your skills have been saved successfully.");
             }
         });
@@ -400,94 +430,93 @@ document.addEventListener("DOMContentLoaded", () => {
         return skills.map(escapeHTML).join(", ");
     }
 
-    
-function createRequestCard(request, type) {
-    const isIncoming = type === "incoming";
-    const isActive = type === "active";
-    const isSender = String(request.senderId) === String(currentUser.id);
+    function createRequestCard(request, type) {
+        const isIncoming = type === "incoming";
+        const isActive = type === "active";
+        const isSender = String(request.senderId) === String(currentUser.id);
 
-    let personName;
-    let firstSkills;
-    let secondSkills;
-    let firstLabel;
-    let secondLabel;
+        let personName;
+        let firstSkills;
+        let secondSkills;
+        let firstLabel;
+        let secondLabel;
 
-    if (isActive) {
-        personName = isSender ? request.recipientName : request.senderName;
-        firstSkills = isSender ? request.senderOffers : request.recipientOffers;
-        secondSkills = isSender ? request.senderWants : request.recipientWants;
-        firstLabel = "You offer";
-        secondLabel = "You want to learn";
-    } else if (isIncoming) {
-        personName = request.senderName;
-        firstSkills = request.senderOffers;
-        secondSkills = request.senderWants;
-        firstLabel = "They offer";
-        secondLabel = "They want";
-    } else {
-        personName = request.recipientName;
-        firstSkills = request.senderOffers;
-        secondSkills = request.recipientWants;
-        firstLabel = "You offer";
-        secondLabel = "They offer";
+        if (isActive) {
+            personName = isSender ? request.recipientName : request.senderName;
+            firstSkills = isSender ? request.senderOffers : request.recipientOffers;
+            secondSkills = isSender ? request.senderWants : request.recipientWants;
+            firstLabel = "You offer";
+            secondLabel = "You want to learn";
+        } else if (isIncoming) {
+            personName = request.senderName;
+            firstSkills = request.senderOffers;
+            secondSkills = request.senderWants;
+            firstLabel = "They offer";
+            secondLabel = "They want";
+        } else {
+            personName = request.recipientName;
+            firstSkills = request.senderOffers;
+            secondSkills = request.recipientWants;
+            firstLabel = "You offer";
+            secondLabel = "They offer";
+        }
+
+        const firstLetter = escapeHTML(
+            (personName || "S").charAt(0).toUpperCase()
+        );
+
+        let actions = "";
+
+        if (isIncoming && request.status === "pending") {
+            actions = `
+                <div class="exchange-actions">
+                    <button class="exchange-accept" data-action="accept" data-id="${escapeHTML(request.id)}">Accept Request</button>
+                    <button class="exchange-reject" data-action="reject" data-id="${escapeHTML(request.id)}">Decline</button>
+                </div>
+            `;
+        } else if (!isIncoming && !isActive && request.status === "pending") {
+            actions = `
+                <div class="exchange-actions">
+                    <button class="exchange-cancel" data-action="cancel" data-id="${escapeHTML(request.id)}">Cancel Request</button>
+                </div>
+            `;
+        } else if (isActive) {
+            actions = `
+                <div class="exchange-actions">
+                    <a class="exchange-chat-btn" href="chat.html?requestId=${encodeURIComponent(request.id)}">
+                        <i class="fa-solid fa-message"></i>
+                        Open Chat
+                    </a>
+                </div>
+            `;
+        }
+
+        return `
+            <article class="exchange-card">
+                <div class="exchange-card-header">
+                    <div class="exchange-avatar">${firstLetter}</div>
+                    <div class="exchange-person">
+                        <h3>${escapeHTML(personName || "Skill Partner")}</h3>
+                        <p>${isActive ? "Your active skill exchange partner" : isIncoming ? "Sent you an exchange request" : "Skill exchange request"}</p>
+                    </div>
+                </div>
+
+                <div class="exchange-skills">
+                    <div class="exchange-skill">
+                        <span>${firstLabel}</span>
+                        <p>${formatSkills(firstSkills)}</p>
+                    </div>
+                    <div class="exchange-skill">
+                        <span>${secondLabel}</span>
+                        <p>${formatSkills(secondSkills)}</p>
+                    </div>
+                </div>
+
+                <span class="exchange-card-status">${escapeHTML(request.status)}</span>
+                ${actions}
+            </article>
+        `;
     }
-
-    const firstLetter = escapeHTML(
-        (personName || "S").charAt(0).toUpperCase()
-    );
-
-    let actions = "";
-
-    if (isIncoming && request.status === "pending") {
-        actions = `
-            <div class="exchange-actions">
-                <button class="exchange-accept" data-action="accept" data-id="${escapeHTML(request.id)}">Accept Request</button>
-                <button class="exchange-reject" data-action="reject" data-id="${escapeHTML(request.id)}">Decline</button>
-            </div>
-        `;
-    } else if (!isIncoming && !isActive && request.status === "pending") {
-        actions = `
-            <div class="exchange-actions">
-                <button class="exchange-cancel" data-action="cancel" data-id="${escapeHTML(request.id)}">Cancel Request</button>
-            </div>
-        `;
-    } else if (isActive) {
-        actions = `
-            <div class="exchange-actions">
-                <a class="exchange-chat-btn" href="chat.html?requestId=${encodeURIComponent(request.id)}">
-                    <i class="fa-solid fa-message"></i>
-                    Open Chat
-                </a>
-            </div>
-        `;
-    }
-
-    return `
-        <article class="exchange-card">
-            <div class="exchange-card-header">
-                <div class="exchange-avatar">${firstLetter}</div>
-                <div class="exchange-person">
-                    <h3>${escapeHTML(personName || "Skill Partner")}</h3>
-                    <p>${isActive ? "Your active skill exchange partner" : isIncoming ? "Sent you an exchange request" : "Skill exchange request"}</p>
-                </div>
-            </div>
-
-            <div class="exchange-skills">
-                <div class="exchange-skill">
-                    <span>${firstLabel}</span>
-                    <p>${formatSkills(firstSkills)}</p>
-                </div>
-                <div class="exchange-skill">
-                    <span>${secondLabel}</span>
-                    <p>${formatSkills(secondSkills)}</p>
-                </div>
-            </div>
-
-            <span class="exchange-card-status">${escapeHTML(request.status)}</span>
-            ${actions}
-        </article>
-    `;
-}
 
     function renderRequestList(container, requests, type, emptyMessage) {
         if (!container) return;
@@ -509,6 +538,72 @@ function createRequestCard(request, type) {
         ).join("");
 
         container.appendChild(list);
+    }
+
+    // Learning overview statistics
+    function updateLearningOverview() {
+        const userId = String(currentUser.id);
+        const savedUsers = readStorage(USERS_KEY, []);
+
+        const offered = Array.isArray(profile.skillsOffered)
+            ? profile.skillsOffered
+            : [];
+
+        const wanted = Array.isArray(profile.skillsWanted)
+            ? profile.skillsWanted
+            : [];
+
+        if (totalSkillsOffered) {
+            totalSkillsOffered.textContent = offered.length;
+        }
+
+        if (totalSkillsWanted) {
+            totalSkillsWanted.textContent = wanted.length;
+        }
+
+        const normalizeSkills = skills =>
+            (Array.isArray(skills) ? skills : [])
+                .map(skill => String(skill).trim().toLowerCase())
+                .filter(Boolean);
+
+        const myOffered = normalizeSkills(offered);
+        const myWanted = normalizeSkills(wanted);
+
+        const matches = savedUsers.filter(user => {
+            if (String(user.id) === userId) return false;
+
+            const otherProfile = readStorage(
+                `skillBridgeProfile_${user.id}`,
+                null
+            );
+
+            if (!otherProfile) return false;
+
+            const theirOffered = normalizeSkills(otherProfile.skillsOffered);
+            const theirWanted = normalizeSkills(otherProfile.skillsWanted);
+
+            const theyWantMySkills = myOffered.some(skill =>
+                theirWanted.includes(skill)
+            );
+
+            const theyOfferMyWantedSkills = myWanted.some(skill =>
+                theirOffered.includes(skill)
+            );
+
+            return theyWantMySkills && theyOfferMyWantedSkills;
+        });
+
+        if (skillMatches) {
+            skillMatches.textContent = matches.length;
+        }
+
+        const completedSessions = getUserSessions().filter(session =>
+            session.status === "completed"
+        );
+
+        if (overviewCompletedSessions) {
+            overviewCompletedSessions.textContent = completedSessions.length;
+        }
     }
 
     function renderExchangeRequests() {
@@ -537,43 +632,26 @@ function createRequestCard(request, type) {
         if (sentCount) sentCount.textContent = sent.length;
         if (activeCount) activeCount.textContent = active.length;
 
-        renderRequestList(
-            incomingContainer,
-            incoming,
-            "incoming",
-            emptyIncoming
-        );
-
-        renderRequestList(
-            sentContainer,
-            sent,
-            "sent",
-            emptySent
-        );
-
-        renderRequestList(
-            activeContainer,
-            active,
-            "active",
-            emptyActive
-        );
+        renderRequestList(incomingContainer, incoming, "incoming", emptyIncoming);
+        renderRequestList(sentContainer, sent, "sent", emptySent);
+        renderRequestList(activeContainer, active, "active", emptyActive);
 
         const allRelated = requests.filter(request =>
-    (
-        String(request.senderId) === userId ||
-        String(request.recipientId) === userId
-    ) &&
-    ["pending", "accepted"].includes(request.status)
-);
+            (
+                String(request.senderId) === userId ||
+                String(request.recipientId) === userId
+            ) &&
+            ["pending", "accepted"].includes(request.status)
+        );
 
-if (totalRequests) {
-    totalRequests.textContent = allRelated.length;
-}
+        if (totalRequests) totalRequests.textContent = allRelated.length;
         if (activeExchanges) activeExchanges.textContent = active.length;
-        if (skillMatches) skillMatches.textContent = "0";
+
+        updateLearningOverview();
+        renderLearningSessions();
     }
 
-    // Switch between exchange tabs
+    // Exchange tabs
     const exchangeTabs = document.querySelectorAll(".exchange-tab");
     const exchangePanels = document.querySelectorAll(".exchange-panel");
 
@@ -586,9 +664,7 @@ if (totalRequests) {
 
             tab.classList.add("active");
 
-            const selectedPanel = document.getElementById(
-                `${selectedTab}Panel`
-            );
+            const selectedPanel = document.getElementById(`${selectedTab}Panel`);
 
             if (selectedPanel) {
                 selectedPanel.classList.add("active");
@@ -596,7 +672,7 @@ if (totalRequests) {
         });
     });
 
-    // Handle accepting, declining and cancelling requests
+    // Handle exchange request actions
     [incomingContainer, sentContainer, activeContainer].forEach(container => {
         if (!container) return;
 
@@ -634,6 +710,438 @@ if (totalRequests) {
             }
         });
     });
+
+    // Learning session management
+    function getSessions() {
+        const sessions = readStorage(SESSIONS_KEY, []);
+        return Array.isArray(sessions) ? sessions : [];
+    }
+
+    function saveSessions(sessions) {
+        try {
+            localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions));
+            return true;
+        } catch (error) {
+            console.error("Could not save learning sessions:", error);
+            alert("Unable to save the session. Browser storage may be full.");
+            return false;
+        }
+    }
+
+    function getUserSessions() {
+        const userId = String(currentUser.id);
+
+        return getSessions().filter(session =>
+            String(session.senderId) === userId ||
+            String(session.recipientId) === userId
+        );
+    }
+
+    function getPartnerName(request) {
+        const isSender = String(request.senderId) === String(currentUser.id);
+
+        return isSender
+            ? request.recipientName || "Skill Partner"
+            : request.senderName || "Skill Partner";
+    }
+
+    function populateExchangeDropdown() {
+        if (!sessionExchange) return;
+
+        const acceptedRequests = getRequests().filter(request =>
+            request.status === "accepted" &&
+            (
+                String(request.senderId) === String(currentUser.id) ||
+                String(request.recipientId) === String(currentUser.id)
+            )
+        );
+
+        sessionExchange.innerHTML =
+            '<option value="">Select an accepted exchange</option>';
+
+        acceptedRequests.forEach(request => {
+            const option = document.createElement("option");
+            option.value = request.id;
+            option.textContent = getPartnerName(request);
+            sessionExchange.appendChild(option);
+        });
+
+        if (acceptedRequests.length === 0) {
+            sessionExchange.innerHTML =
+                '<option value="">You have no accepted exchanges yet</option>';
+        }
+    }
+
+    function formatSessionDate(dateString) {
+        const [year, month, day] = dateString.split("-").map(Number);
+        const date = new Date(year, month - 1, day);
+
+        return date.toLocaleDateString("en-KE", {
+            weekday: "short",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+    }
+
+    function getLocalDateString() {
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    function createSessionCard(session) {
+        const request = getRequests().find(item =>
+            String(item.id) === String(session.requestId)
+        );
+
+        const partnerName = request
+            ? getPartnerName(request)
+            : session.partnerName || "Skill Partner";
+
+        const statusLabel = session.status === "completed"
+            ? "Completed"
+            : session.status === "cancelled"
+                ? "Cancelled"
+                : "Scheduled";
+
+        let actions = "";
+
+        if (session.status === "scheduled") {
+            actions = `
+                <div class="session-actions">
+                    <button type="button" data-session-action="edit" data-id="${escapeHTML(session.id)}" class="reschedule-session-btn">
+                        Reschedule
+                    </button>
+
+                    <button type="button" data-session-action="complete" data-id="${escapeHTML(session.id)}">
+                        Mark Completed
+                    </button>
+
+                    <button type="button" data-session-action="cancel" data-id="${escapeHTML(session.id)}">
+                        Cancel Session
+                    </button>
+                </div>
+            `;
+        }
+
+        return `
+            <article class="learning-session-card">
+                <div class="learning-session-header">
+                    <div>
+                        <span class="session-status ${escapeHTML(session.status)}">
+                            ${statusLabel}
+                        </span>
+
+                        <h3>${escapeHTML(session.topic)}</h3>
+                        <p>With ${escapeHTML(partnerName)}</p>
+                    </div>
+
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <div class="learning-session-details">
+                    <p>
+                        <i class="fa-regular fa-calendar"></i>
+                        ${escapeHTML(formatSessionDate(session.date))}
+                    </p>
+
+                    <p>
+                        <i class="fa-regular fa-clock"></i>
+                        ${escapeHTML(session.time)}
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i>
+                        ${escapeHTML(session.mode)}
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-link"></i>
+                        ${escapeHTML(session.location)}
+                    </p>
+                </div>
+
+                ${session.notes ? `
+                    <div class="learning-session-notes">
+                        <strong>Notes</strong>
+                        <p>${escapeHTML(session.notes)}</p>
+                    </div>
+                ` : ""}
+
+                ${actions}
+            </article>
+        `;
+    }
+
+    function renderLearningSessions() {
+        populateExchangeDropdown();
+
+        const sessions = getUserSessions().sort((a, b) => {
+            const dateA = `${a.date}T${a.time}`;
+            const dateB = `${b.date}T${b.time}`;
+
+            return dateA.localeCompare(dateB);
+        });
+
+        const today = getLocalDateString();
+
+        const upcoming = sessions.filter(session =>
+            session.status === "scheduled" &&
+            session.date >= today
+        );
+
+        const completed = sessions.filter(session =>
+            session.status === "completed"
+        );
+
+        if (upcomingSessionCount) {
+            upcomingSessionCount.textContent = upcoming.length;
+        }
+
+        if (completedSessionCount) {
+            completedSessionCount.textContent = completed.length;
+        }
+
+        updateLearningOverview();
+
+        if (!learningSessionsList) return;
+
+        learningSessionsList.innerHTML = "";
+
+        if (sessions.length === 0) {
+            if (emptySessions) {
+                learningSessionsList.appendChild(emptySessions);
+                emptySessions.style.display = "block";
+            }
+            return;
+        }
+
+        if (emptySessions) {
+            emptySessions.style.display = "none";
+        }
+
+        sessions.forEach(session => {
+            learningSessionsList.insertAdjacentHTML(
+                "beforeend",
+                createSessionCard(session)
+            );
+        });
+    }
+
+    function resetSessionForm() {
+        if (scheduleSessionForm) {
+            scheduleSessionForm.reset();
+        }
+
+        editingSessionId = null;
+
+        if (scheduleSessionButton) {
+            scheduleSessionButton.textContent = defaultSessionButtonText;
+        }
+    }
+
+    if (sessionDate) {
+        sessionDate.min = getLocalDateString();
+    }
+
+    // Schedule or update a learning session
+    if (scheduleSessionForm) {
+        scheduleSessionForm.addEventListener("submit", event => {
+            event.preventDefault();
+
+            const requestId = sessionExchange.value;
+            const requests = getRequests();
+
+            const request = requests.find(item =>
+                String(item.id) === String(requestId) &&
+                item.status === "accepted" &&
+                (
+                    String(item.senderId) === String(currentUser.id) ||
+                    String(item.recipientId) === String(currentUser.id)
+                )
+            );
+
+            if (!request) {
+                alert("Please select a valid accepted exchange partner.");
+                return;
+            }
+
+            const topic = sessionTopic.value.trim();
+            const date = sessionDate.value;
+            const time = sessionTime.value;
+            const mode = sessionMode.value;
+            const location = sessionLocation.value.trim();
+            const notes = sessionNotes.value.trim();
+
+            if (!topic || !date || !time || !mode || !location) {
+                alert("Please complete all required session fields.");
+                return;
+            }
+
+            const selectedDateTime = new Date(`${date}T${time}`);
+
+            if (
+                Number.isNaN(selectedDateTime.getTime()) ||
+                selectedDateTime <= new Date()
+            ) {
+                alert("Please choose a future date and time.");
+                return;
+            }
+
+            const sessions = getSessions();
+
+            if (editingSessionId !== null) {
+                const existingSession = sessions.find(item =>
+                    String(item.id) === String(editingSessionId) &&
+                    item.status === "scheduled" &&
+                    (
+                        String(item.senderId) === String(currentUser.id) ||
+                        String(item.recipientId) === String(currentUser.id)
+                    )
+                );
+
+                if (!existingSession) {
+                    alert("This session can no longer be updated.");
+                    resetSessionForm();
+                    renderLearningSessions();
+                    return;
+                }
+
+                existingSession.requestId = request.id;
+                existingSession.senderId = request.senderId;
+                existingSession.recipientId = request.recipientId;
+                existingSession.partnerName = getPartnerName(request);
+                existingSession.topic = topic;
+                existingSession.date = date;
+                existingSession.time = time;
+                existingSession.mode = mode;
+                existingSession.location = location;
+                existingSession.notes = notes;
+                existingSession.updatedAt = new Date().toISOString();
+
+                if (saveSessions(sessions)) {
+                    resetSessionForm();
+                    renderLearningSessions();
+                    alert("Your learning session has been rescheduled.");
+                }
+
+                return;
+            }
+
+            const session = {
+                id: `session-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+                requestId: request.id,
+                senderId: request.senderId,
+                recipientId: request.recipientId,
+                createdBy: currentUser.id,
+                partnerName: getPartnerName(request),
+                topic,
+                date,
+                time,
+                mode,
+                location,
+                notes,
+                status: "scheduled",
+                createdAt: new Date().toISOString()
+            };
+
+            sessions.push(session);
+
+            if (saveSessions(sessions)) {
+                resetSessionForm();
+                renderLearningSessions();
+                alert("Your learning session has been scheduled.");
+            }
+        });
+    }
+
+    // Handle learning session actions
+    if (learningSessionsList) {
+        learningSessionsList.addEventListener("click", event => {
+            const button = event.target.closest("button[data-session-action]");
+
+            if (!button) return;
+
+            const action = button.dataset.sessionAction;
+            const sessionId = button.dataset.id;
+
+            const sessions = getSessions();
+
+            const session = sessions.find(item =>
+                String(item.id) === String(sessionId) &&
+                (
+                    String(item.senderId) === String(currentUser.id) ||
+                    String(item.recipientId) === String(currentUser.id)
+                )
+            );
+
+            if (!session || session.status !== "scheduled") {
+                alert("This session can no longer be changed.");
+                return;
+            }
+
+            if (action === "edit") {
+                if (!scheduleSessionForm) return;
+
+                editingSessionId = session.id;
+
+                sessionExchange.value = session.requestId;
+                sessionTopic.value = session.topic;
+                sessionDate.value = session.date;
+                sessionTime.value = session.time;
+                sessionMode.value = session.mode;
+                sessionLocation.value = session.location;
+                sessionNotes.value = session.notes || "";
+
+                if (scheduleSessionButton) {
+                    scheduleSessionButton.textContent = "Update Session";
+                }
+
+                scheduleSessionForm.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+                return;
+            }
+
+            if (action === "complete") {
+                const confirmed = confirm(
+                    "Have you completed this learning session?"
+                );
+
+                if (!confirmed) return;
+
+                session.status = "completed";
+                session.completedAt = new Date().toISOString();
+
+            } else if (action === "cancel") {
+                const confirmed = confirm(
+                    "Are you sure you want to cancel this session?"
+                );
+
+                if (!confirmed) return;
+
+                session.status = "cancelled";
+                session.cancelledAt = new Date().toISOString();
+
+            } else {
+                return;
+            }
+
+            if (saveSessions(sessions)) {
+                if (String(editingSessionId) === String(session.id)) {
+                    resetSessionForm();
+                }
+
+                renderLearningSessions();
+            }
+        });
+    }
 
     // Account deletion
     if (deleteAccountBtn) {

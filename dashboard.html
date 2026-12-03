@@ -14,6 +14,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/sessions.css">
+    <link rel="stylesheet" href="css/notifications.css">
 </head>
 
 <body>
@@ -59,6 +61,11 @@
             <a href="#exchangeSection" class="sidebar-link">
                 <i class="fa-solid fa-paper-plane"></i>
                 <span>Exchange Requests</span>
+            </a>
+
+            <a href="#sessionsSection" class="sidebar-link">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Learning Sessions</span>
             </a>
 
             <p class="nav-label">MY ACCOUNT</p>
@@ -117,14 +124,57 @@
             </div>
 
             <div class="header-right">
+
                 <a href="index.html" class="website-link">
                     <i class="fa-solid fa-globe"></i>
                     Visit Website
                 </a>
 
+                <div class="notification-wrapper">
+
+                    <button
+                        type="button"
+                        class="notification-bell"
+                        id="notificationBell"
+                        aria-label="Open notifications"
+                        aria-expanded="false"
+                        aria-controls="notificationPanel"
+                    >
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="notification-badge" id="notificationBadge">0</span>
+                    </button>
+
+                    <div class="notification-panel" id="notificationPanel" hidden>
+
+                        <div class="notification-header">
+                            <div>
+                                <h3>Notifications</h3>
+                                <p id="notificationSummary">You are all caught up.</p>
+                            </div>
+
+                            <button type="button" id="markAllReadBtn">
+                                Mark all as read
+                            </button>
+                        </div>
+
+                        <div class="notification-list" id="notificationList">
+
+                            <div class="notification-empty" id="notificationEmpty">
+                                <i class="fa-regular fa-bell-slash"></i>
+                                <h4>No notifications yet</h4>
+                                <p>When something happens on SkillBridge, you'll see it here.</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
                 <div class="header-avatar" id="headerAvatar">
                     <i class="fa-solid fa-user"></i>
                 </div>
+
             </div>
 
         </header>
@@ -150,7 +200,6 @@
 
             </section>
 
-            <!-- Profile Management -->
             <section class="dashboard-section" id="profileSection">
 
                 <div class="section-heading">
@@ -202,45 +251,22 @@
 
                             <div class="form-group">
                                 <label for="fullName">Full Name</label>
-                                <input
-                                    type="text"
-                                    id="fullName"
-                                    name="fullName"
-                                    placeholder="Enter your full name"
-                                    required
-                                >
+                                <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
                             </div>
 
                             <div class="form-group">
                                 <label for="profession">Profession</label>
-                                <input
-                                    type="text"
-                                    id="profession"
-                                    name="profession"
-                                    placeholder="e.g. Student, Web Developer"
-                                >
+                                <input type="text" id="profession" name="profession" placeholder="e.g. Student, Web Developer">
                             </div>
 
                             <div class="form-group">
                                 <label for="location">Location</label>
-                                <input
-                                    type="text"
-                                    id="location"
-                                    name="location"
-                                    placeholder="Enter your location"
-                                    required
-                                >
+                                <input type="text" id="location" name="location" placeholder="Enter your location" required>
                             </div>
 
                             <div class="form-group full-width">
                                 <label for="bio">About Me</label>
-                                <textarea
-                                    id="bio"
-                                    name="bio"
-                                    rows="4"
-                                    placeholder="Tell other learners a little about yourself..."
-                                    required
-                                ></textarea>
+                                <textarea id="bio" name="bio" rows="4" placeholder="Tell other learners a little about yourself..." required></textarea>
                             </div>
 
                         </div>
@@ -256,7 +282,6 @@
 
             </section>
 
-            <!-- Skills Management -->
             <section class="dashboard-section" id="skillsSection">
 
                 <div class="section-heading">
@@ -288,12 +313,7 @@
                         </div>
 
                         <div class="skill-input-group">
-                            <input
-                                type="text"
-                                id="newSkillOffered"
-                                placeholder="Add a skill you offer"
-                            >
-
+                            <input type="text" id="newSkillOffered" placeholder="Add a skill you offer">
                             <button type="button" id="addOfferedSkill" aria-label="Add offered skill">
                                 <i class="fa-solid fa-plus"></i>
                             </button>
@@ -319,12 +339,7 @@
                         </div>
 
                         <div class="skill-input-group">
-                            <input
-                                type="text"
-                                id="newSkillWanted"
-                                placeholder="Add a skill you want"
-                            >
-
+                            <input type="text" id="newSkillWanted" placeholder="Add a skill you want">
                             <button type="button" id="addWantedSkill" aria-label="Add wanted skill">
                                 <i class="fa-solid fa-plus"></i>
                             </button>
@@ -341,67 +356,177 @@
 
             </section>
 
-            
+            <section class="dashboard-section" id="exchangeSection">
 
-<!-- Exchange Management -->
-<section class="dashboard-section" id="exchangeSection">
+                <div class="section-heading">
+                    <div>
+                        <h2>Exchange Management</h2>
+                        <p>Manage your skill exchange partnerships.</p>
+                    </div>
 
-    <div class="section-heading">
-        <div>
-            <h2>Exchange Management</h2>
-            <p>Manage your skill exchange partnerships.</p>
-        </div>
+                    <span class="section-tag">YOUR CONNECTIONS</span>
+                </div>
 
-        <span class="section-tag">YOUR CONNECTIONS</span>
-    </div>
+                <div class="exchange-tabs">
 
-    <div class="exchange-tabs">
+                    <button class="exchange-tab active" data-tab="incoming">
+                        Incoming Requests
+                        <span id="incomingRequestCount">0</span>
+                    </button>
 
-        <button class="exchange-tab active" data-tab="incoming">
-            Incoming Requests
-            <span id="incomingRequestCount">0</span>
-        </button>
+                    <button class="exchange-tab" data-tab="sent">
+                        Sent Requests
+                        <span id="sentRequestCount">0</span>
+                    </button>
 
-        <button class="exchange-tab" data-tab="sent">
-            Sent Requests
-            <span id="sentRequestCount">0</span>
-        </button>
+                    <button class="exchange-tab" data-tab="active">
+                        Active Exchanges
+                        <span id="activeRequestCount">0</span>
+                    </button>
 
-        <button class="exchange-tab" data-tab="active">
-            Active Exchanges
-            <span id="activeRequestCount">0</span>
-        </button>
+                </div>
 
-    </div>
+                <div class="exchange-panel active" id="incomingPanel">
+                    <div id="dashboardIncomingRequests"></div>
+                    <p class="exchange-empty" id="emptyIncoming">You haven't received any exchange requests yet.</p>
+                </div>
 
-    <div class="exchange-panel active" id="incomingPanel">
-        <div id="dashboardIncomingRequests"></div>
+                <div class="exchange-panel" id="sentPanel">
+                    <div id="dashboardSentRequests"></div>
+                    <p class="exchange-empty" id="emptySent">You haven't sent any exchange requests yet.</p>
+                </div>
 
-        <p class="exchange-empty" id="emptyIncoming">
-            You haven't received any exchange requests yet.
-        </p>
-    </div>
+                <div class="exchange-panel" id="activePanel">
+                    <div id="dashboardActiveExchanges"></div>
+                    <p class="exchange-empty" id="emptyActive">You don't have any active exchanges yet.</p>
+                </div>
 
-    <div class="exchange-panel" id="sentPanel">
-        <div id="dashboardSentRequests"></div>
+            </section>
 
-        <p class="exchange-empty" id="emptySent">
-            You haven't sent any exchange requests yet.
-        </p>
-    </div>
+            <section class="dashboard-section" id="sessionsSection">
 
-    <div class="exchange-panel" id="activePanel">
-        <div id="dashboardActiveExchanges"></div>
+                <div class="section-heading">
+                    <div>
+                        <h2>Learning Sessions</h2>
+                        <p>Plan and manage your learning activities with exchange partners.</p>
+                    </div>
 
-        <p class="exchange-empty" id="emptyActive">
-            You don't have any active exchanges yet.
-        </p>
-    </div>
+                    <span class="section-tag">YOUR LEARNING SCHEDULE</span>
+                </div>
 
-</section>
+                <div class="session-overview-grid">
 
-            <!-- Learning Overview -->
-            <section class="dashboard-section">
+                    <div class="session-stat-card">
+                        <div class="session-stat-icon">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <div>
+                            <p>Upcoming Sessions</p>
+                            <h3 id="upcomingSessionCount">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="session-stat-card">
+                        <div class="session-stat-icon completed">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <p>Completed Sessions</p>
+                            <h3 id="completedSessionCount">0</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="schedule-session-card">
+
+                    <div class="schedule-card-heading">
+                        <div>
+                            <h3>Schedule a Learning Session</h3>
+                            <p>Arrange your next learning experience.</p>
+                        </div>
+
+                        <i class="fa-solid fa-calendar-plus"></i>
+                    </div>
+
+                    <form id="scheduleSessionForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group full-width">
+                                <label for="sessionExchange">Exchange Partner</label>
+                                <select id="sessionExchange" required>
+                                    <option value="">Select an accepted exchange</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="sessionTopic">Session Topic</label>
+                                <input type="text" id="sessionTopic" placeholder="e.g. Introduction to CSS Flexbox" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sessionDate">Session Date</label>
+                                <input type="date" id="sessionDate" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sessionTime">Session Time</label>
+                                <input type="time" id="sessionTime" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sessionMode">Meeting Format</label>
+                                <select id="sessionMode" required>
+                                    <option value="">Choose a format</option>
+                                    <option value="Online">Online</option>
+                                    <option value="In Person">In Person</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sessionLocation">Meeting Link / Location</label>
+                                <input type="text" id="sessionLocation" placeholder="Enter meeting link or physical location" required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="sessionNotes">Additional Notes</label>
+                                <textarea id="sessionNotes" rows="3" placeholder="What would you like to cover during this session?"></textarea>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="schedule-session-btn">
+                            <i class="fa-solid fa-calendar-plus"></i>
+                            Schedule Session
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="sessions-list-section">
+
+                    <div class="sessions-list-heading">
+                        <h3>Your Sessions</h3>
+                        <p>Keep track of your learning commitments.</p>
+                    </div>
+
+                    <div id="learningSessionsList">
+
+                        <div class="sessions-empty-state" id="emptySessions">
+                            <i class="fa-regular fa-calendar"></i>
+                            <h3>No Learning Sessions Yet</h3>
+                            <p>Schedule a session with an accepted exchange partner to get started.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="dashboard-section" id="learningOverview">
 
                 <div class="section-heading">
                     <div>
@@ -416,7 +541,6 @@
                         <div class="overview-icon">
                             <i class="fa-solid fa-paper-plane"></i>
                         </div>
-
                         <div>
                             <p>Exchange Requests</p>
                             <h3 id="totalRequests">0</h3>
@@ -427,7 +551,6 @@
                         <div class="overview-icon">
                             <i class="fa-solid fa-people-arrows-left-right"></i>
                         </div>
-
                         <div>
                             <p>Active Exchanges</p>
                             <h3 id="activeExchanges">0</h3>
@@ -438,10 +561,39 @@
                         <div class="overview-icon">
                             <i class="fa-solid fa-users"></i>
                         </div>
-
                         <div>
                             <p>Skill Matches</p>
                             <h3 id="skillMatches">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="overview-icon">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                        <div>
+                            <p>Skills Offered</p>
+                            <h3 id="totalSkillsOffered">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="overview-icon">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <div>
+                            <p>Skills Wanted</p>
+                            <h3 id="totalSkillsWanted">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="overview-icon">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <p>Completed Sessions</p>
+                            <h3 id="overviewCompletedSessions">0</h3>
                         </div>
                     </div>
 
@@ -449,7 +601,6 @@
 
             </section>
 
-            <!-- Account Settings -->
             <section class="dashboard-section" id="accountSettings">
 
                 <div class="section-heading">
@@ -468,7 +619,6 @@
 
                         <div>
                             <h3>Delete Account</h3>
-
                             <p>
                                 Permanently delete your locally saved SkillBridge
                                 profile and its information. This action cannot
@@ -497,6 +647,7 @@
 </div>
 
 <script src="js/dashboard.js"></script>
+<script src="js/notifications.js"></script>
 
 </body>
 </html>
