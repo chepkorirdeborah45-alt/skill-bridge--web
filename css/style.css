@@ -1580,3 +1580,28 @@ header,
 }
 
 
+
+.steps-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.how-cta {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.how-cta p {
+    margin-bottom: 18px;
+}
+
+@media (max-width: 900px) {
+    .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+}
